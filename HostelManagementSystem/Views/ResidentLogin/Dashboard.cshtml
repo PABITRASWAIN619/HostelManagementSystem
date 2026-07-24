@@ -1,0 +1,277 @@
+﻿@model HostelManagementSystem.ViewModels.ResidentDashboardVM
+
+@{
+    ViewData["Title"] = "Resident Dashboard";
+    Layout = "~/Views/Shared/_ResidentLayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="row">
+
+        <div class="col-md-12">
+
+            <div class="card bg-primary text-white shadow">
+
+                <div class="card-body">
+
+                    <h2>Welcome @Model.Resident.FullName</h2>
+
+                    <p>
+                        Hostel :
+                        <strong>@Model.Resident.Hostel?.HostelName</strong>
+                    </p>
+
+                    <p>
+                        Room :
+                        <strong>@Model.Resident.Bed?.Room?.RoomNumber</strong>
+
+                        &nbsp; |
+
+                        Bed :
+                        <strong>@Model.Resident.Bed?.BedNumber</strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br />
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+
+                    Rent Details
+
+                </div>
+
+                <div class="card-body">
+
+                    <h4>₹ @Model.Resident.MonthlyRent</h4>
+
+                    <p>
+
+                        Next Due :
+
+                        <strong>
+
+                            @Model.Resident.NextPaymentDate.ToString("dd MMM yyyy")
+
+                        </strong>
+
+                    </p>
+
+                    @if (Model.RentOverDue)
+                    {
+                        <div class="alert alert-danger">
+
+                            Rent Overdue
+
+                        </div>
+                    }
+                    else if (Model.RentDueSoon)
+                    {
+                        <div class="alert alert-warning">
+
+                            Rent Due in
+
+                            @Model.RemainingDays
+
+                            Days
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-success">
+
+                            Rent Status Good
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-warning">
+
+                    Today's Menu
+
+                </div>
+
+                <div class="card-body">
+
+                    @if (Model.TodayMenu != null)
+                    {
+
+                        <table class="table">
+
+                            <tr>
+
+                                <th>Breakfast</th>
+
+                                <td>@Model.TodayMenu.Breakfast</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>Lunch</th>
+
+                                <td>@Model.TodayMenu.Lunch</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>Snacks</th>
+
+                                <td>@Model.TodayMenu.Snacks</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>Dinner</th>
+
+                                <td>@Model.TodayMenu.Dinner</td>
+
+                            </tr>
+
+                        </table>
+
+                    }
+                    else
+                    {
+
+                        <div class="alert alert-info">
+
+                            Today's menu not updated.
+
+                        </div>
+
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br />
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-dark text-white">
+
+                    Hostel Rules
+
+                </div>
+
+                <div class="card-body">
+
+                    <ol>
+
+                        @foreach (var rule in Model.Rules)
+                        {
+                            <li>
+
+                                <strong>@rule.Title</strong>
+
+                                <br />
+
+                                @rule.Description
+
+                            </li>
+                        }
+
+                    </ol>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-info text-white">
+
+                    Recent Payments
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Date</th>
+
+                                <th>Amount</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var payment in Model.Payments)
+                            {
+                                <tr>
+
+                                    <td>
+
+                                        @payment.PaymentDate.ToString("dd MMM yyyy")
+
+                                    </td>
+
+                                    <td>
+
+                                        ₹ @payment.Amount
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,146 @@
+﻿/* ===========================
+   GENERAL
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #f4f6f9;
+    overflow-x: hidden;
+}
+
+/* ===========================
+   LAYOUT
+=========================== */
+
+.wrapper {
+    display: flex;
+}
+
+.main {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    transition: .3s;
+}
+
+.content {
+    padding: 25px;
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: #212529;
+    color: white;
+    overflow-y: auto;
+    transition: .3s;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    text-align: center;
+    padding: 25px;
+    border-bottom: 1px solid #444;
+}
+
+.logo-text {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.sidebar .nav {
+    padding: 15px;
+}
+
+.sidebar .nav-link {
+    color: white;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    transition: .3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+}
+
+    .sidebar .nav-link:hover {
+        background: #0d6efd;
+        color: white;
+    }
+
+    .sidebar .nav-link i {
+        font-size: 20px;
+    }
+
+/* ===========================
+   TOPBAR
+=========================== */
+
+.topbar {
+    background: white;
+    height: 70px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+    .topbar h3 {
+        margin: 0;
+    }
+
+/* ===========================
+   CARDS
+=========================== */
+
+.card-dashboard {
+    border: none;
+    border-radius: 18px;
+    transition: .3s;
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
+}
+
+    .card-dashboard:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 30px rgba(0,0,0,.18);
+    }
+
+.stat-icon {
+    font-size: 45px;
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:991px) {
+
+    .sidebar {
+        left: -260px;
+    }
+
+        .sidebar.show {
+            left: 0;
+        }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+}

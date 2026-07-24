@@ -1,0 +1,40 @@
+﻿@model HostelManagementSystem.Models.DailyMenu
+
+@{
+    Layout = "_DashboardLayout";
+}
+
+<h2>Today's Menu</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label>Date</label>
+        <input asp-for="MenuDate" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Breakfast</label>
+        <input asp-for="Breakfast" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Lunch</label>
+        <input asp-for="Lunch" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Snacks</label>
+        <input asp-for="Snacks" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Dinner</label>
+        <input asp-for="Dinner" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">
+        Save Menu
+    </button>
+
+</form>

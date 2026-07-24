@@ -1,0 +1,147 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.Resident>
+
+@{
+    ViewData["Title"] = "Collect Money";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4 fw-bold">
+        Collect Money
+    </h2>
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            var days = (item.NextPaymentDate.Date - DateTime.Today).Days;
+
+            string badgeClass = "";
+            string badgeText = "";
+            string message = "";
+
+            // ===========================
+            // PAYMENT STATUS
+            // ===========================
+
+            if (item.RentPaid && days > 5)
+            {
+                badgeClass = "bg-success";
+                badgeText = "PAID";
+                message = "😊 Thank you for staying in our hostel.";
+            }
+            else if (!item.RentPaid && days <= 5 && days >= 0)
+            {
+                badgeClass = "bg-warning text-dark";
+                badgeText = "DUE SOON";
+                message = $"⚠ Your rent is due in {days} day(s).";
+            }
+            else if (!item.RentPaid && days < 0)
+            {
+                badgeClass = "bg-danger";
+                badgeText = "OVERDUE";
+                message = "❌ Rent payment is pending.";
+            }
+            else
+            {
+                badgeClass = "bg-success";
+                badgeText = "PAID";
+                message = "😊 Thank you for staying in our hostel.";
+            }
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="card shadow border-0 h-100">
+
+                    <div class="card-body text-center">
+
+                        @if (!string.IsNullOrEmpty(item.PhotoPath))
+                        {
+                            <img src="@item.PhotoPath"
+                                 class="rounded-circle border mb-3"
+                                 style="width:120px;height:120px;object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <img src="~/images/user.png"
+                                 class="rounded-circle border mb-3"
+                                 style="width:120px;height:120px;object-fit:cover;" />
+                        }
+
+                        <h4 class="fw-bold">
+                            @item.FullName
+                        </h4>
+
+                        <hr />
+
+                        <p>
+                            <strong>Hostel :</strong>
+                            @item.Hostel?.HostelName
+                        </p>
+
+                        <p>
+                            <strong>Room :</strong>
+                            @item.Bed?.Room?.RoomNumber
+                        </p>
+
+                        <p>
+                            <strong>Bed :</strong>
+                            @item.Bed?.BedNumber
+                        </p>
+
+                        <p>
+                            <strong>Phone :</strong>
+                            @item.PhoneNumber
+                        </p>
+
+                        <p>
+                            <strong>Monthly Rent :</strong>
+                            ₹ @item.MonthlyRent
+                        </p>
+
+                        <p>
+                            <strong>Next Payment :</strong>
+                            @item.NextPaymentDate.ToString("dd-MM-yyyy")
+                        </p>
+
+                        <span class="badge @badgeClass p-2 fs-6">
+                            @badgeText
+                        </span>
+
+                        <div class="alert mt-3 @(badgeClass == "bg-danger" ? "alert-danger" : badgeClass == "bg-warning text-dark" ? "alert-warning" : "alert-success")">
+
+                            @message
+
+                        </div>
+
+                        @if (!item.RentPaid && days <= 5)
+                        {
+                            <a asp-controller="Payment"
+                               asp-action="Create"
+                               asp-route-id="@item.Id"
+                               class="btn btn-danger w-100">
+
+                                💰 Collect Payment
+
+                            </a>
+                        }
+                        else
+                        {
+                            <button class="btn btn-success w-100" disabled>
+
+                                ✔ No Payment Required
+
+                            </button>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,177 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.OwnerRequest>
+
+@{
+    ViewData["Title"] = "Owner Requests";
+}
+
+
+<div class="container mt-4">
+
+
+    <h2 class="text-primary fw-bold">
+        Pending Owner Requests
+    </h2>
+
+
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+
+
+    <table class="table table-bordered table-hover shadow mt-4">
+
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>
+                    Owner Name
+                </th>
+
+
+                <th>
+                    Hostel Name
+                </th>
+
+
+                <th>
+                    Email
+                </th>
+
+
+                <th>
+                    Phone
+                </th>
+
+
+                <th>
+                    Date
+                </th>
+
+
+                <th>
+                    Action
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+
+        <tbody>
+
+
+            @foreach (var item in Model)
+            {
+
+                <tr>
+
+
+                    <td>
+                        @item.OwnerName
+                    </td>
+
+
+                    <td>
+                        @item.HostelName
+                    </td>
+
+
+                    <td>
+                        @item.Email
+                    </td>
+
+
+                    <td>
+                        @item.PhoneNumber
+                    </td>
+
+
+                    <td>
+                        @item.RequestDate.ToString("dd-MM-yyyy")
+                    </td>
+
+
+
+                    <td>
+
+
+                        <form asp-action="ApproveOwner"
+                              method="post"
+                              style="display:inline">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@item.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-success btn-sm">
+
+                                Approve
+
+                            </button>
+
+                        </form>
+
+
+
+
+
+                        <form asp-controller="Admin"
+                              asp-action="RejectOwner"
+                              method="post"
+                              style="display:inline;">
+
+
+                            @Html.AntiForgeryToken()
+
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@item.Id" />
+
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+
+                                Reject
+
+                            </button>
+
+
+                        </form>
+
+
+                    </td>
+
+
+                </tr>
+
+
+            }
+
+
+        </tbody>
+
+
+    </table>
+
+
+</div>

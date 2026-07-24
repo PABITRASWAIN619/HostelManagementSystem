@@ -1,0 +1,184 @@
+﻿@model HostelManagementSystem.Models.Hostel
+
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Create Hostel";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-10">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white p-4">
+
+                    <h2 class="mb-0">
+                        <i class="bi bi-buildings"></i>
+                        Hostel Information
+                    </h2>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-action="Create" method="post">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="HostelName" class="form-label"></label>
+
+                                <input asp-for="HostelName" class="form-control" />
+
+                                <span asp-validation-for="HostelName" class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="HostelType" class="form-label"></label>
+
+                                <select asp-for="HostelType" class="form-select">
+
+                                    <option value="">Select Hostel Type</option>
+
+                                    <option>Boys Hostel</option>
+
+                                    <option>Girls Hostel</option>
+
+                                    <option>PG</option>
+
+                                </select>
+
+                                <span asp-validation-for="HostelType" class="text-danger"></span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="OwnerName" class="form-label"></label>
+
+                                <input asp-for="OwnerName" class="form-control" />
+
+                                <span asp-validation-for="OwnerName" class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="PhoneNumber" class="form-label"></label>
+
+                                <input asp-for="PhoneNumber" class="form-control" />
+
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Email" class="form-label"></label>
+
+                                <input asp-for="Email" class="form-control" />
+
+                                <span asp-validation-for="Email" class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="PinCode" class="form-label"></label>
+
+                                <input asp-for="PinCode" class="form-control" />
+
+                                <span asp-validation-for="PinCode" class="text-danger"></span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Address" class="form-label"></label>
+
+                            <textarea asp-for="Address" class="form-control" rows="3"></textarea>
+
+                            <span asp-validation-for="Address" class="text-danger"></span>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="City" class="form-label"></label>
+
+                                <input asp-for="City" class="form-control" />
+
+                                <span asp-validation-for="City" class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="State" class="form-label"></label>
+
+                                <input asp-for="State" class="form-control" />
+
+                                <span asp-validation-for="State" class="text-danger"></span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label asp-for="Description" class="form-label"></label>
+
+                            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+
+                        </div>
+
+                        <div class="d-grid">
+
+                            <button class="btn btn-primary btn-lg">
+
+                                <i class="bi bi-floppy"></i>
+
+                                Save Hostel
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

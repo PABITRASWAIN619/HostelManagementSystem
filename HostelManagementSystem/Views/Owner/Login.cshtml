@@ -1,0 +1,215 @@
+﻿@model HostelManagementSystem.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Owner Login";
+}
+
+<!-- Custom Styles for Hover Effects -->
+<style>
+    .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+        }
+
+    .form-control:focus, .form-check-input:focus {
+        border-color: #198754;
+        box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+    }
+</style>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary" asp-controller="Home" asp-action="Index">
+            <i class="bi bi-building-fill me-2"></i>HostelHub
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="About">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="Contact">Contact</a>
+                </li>
+                <li class="nav-item ms-lg-3 my-2 my-lg-0">
+                    <a class="btn btn-success btn-sm px-3" asp-controller="Owner" asp-action="Register">Owner Register</a>
+                </li>
+                <li class="nav-item ms-lg-2 my-2 my-lg-0">
+                    <a class="btn btn-outline-light btn-sm px-3 active" asp-controller="Owner" asp-action="Login">Owner Login</a>
+                </li>
+                <li class="nav-item ms-lg-2 my-2 my-lg-0">
+                    <a class="btn btn-primary btn-sm px-3" asp-controller="ResidentLogin" asp-action="Login">Resident Login</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Login Container with Banner/Image Layout -->
+<div class="container my-5">
+    <div class="row justify-content-center align-items-center">
+
+        <!-- Optional Side Banner / Illustration Column -->
+        <div class="col-lg-5 d-none d-lg-block text-center mb-4 mb-lg-0">
+            <div class="p-4">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Owner Dashboard Login" class="img-fluid rounded-4 shadow-lg hover-card mb-4" style="max-height: 420px; object-fit: cover;">
+                <h3 class="fw-bold text-dark">Welcome Back, Owner</h3>
+                <p class="text-muted">Log in to manage your property metrics, monitor occupancy, and handle resident requests seamlessly.</p>
+            </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg border-0 rounded-4 hover-card">
+                <div class="card-body p-5">
+
+                    <h2 class="text-center text-primary fw-bold">
+                        HostelHub
+                    </h2>
+
+                    <h4 class="text-center text-muted mb-4">
+                        Owner Login
+                    </h4>
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3">
+                    </div>
+
+                    <form asp-action="Login"
+                          asp-controller="Owner"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label asp-for="Email"
+                                   class="form-label fw-semibold">
+                            </label>
+                            <input asp-for="Email"
+                                   class="form-control"
+                                   placeholder="Enter Email Address" />
+                            <span asp-validation-for="Email"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label asp-for="Password"
+                                   class="form-label fw-semibold">
+                            </label>
+                            <input asp-for="Password"
+                                   type="password"
+                                   class="form-control"
+                                   placeholder="Enter Password" />
+                            <span asp-validation-for="Password"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Remember Me -->
+                        <div class="form-check mb-4">
+                            <input asp-for="RememberMe"
+                                   class="form-check-input" />
+                            <label asp-for="RememberMe"
+                                   class="form-check-label">
+                            </label>
+                        </div>
+
+                        <!-- Login Button -->
+                        <div class="d-grid">
+                            <button type="submit"
+                                    class="btn btn-success btn-lg shadow-sm">
+                                Login
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <hr class="my-4" />
+
+                    <div class="text-center">
+                        New Owner?
+                        <a asp-controller="Owner"
+                           asp-action="Register"
+                           class="fw-bold text-decoration-none text-success">
+                            Register Here
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer Part with High-Contrast Background & Social Icons -->
+<footer class="text-light pt-5 pb-3 mt-5" style="background-color: #1a1e21;">
+    <div class="container">
+        <div class="row g-4">
+            <!-- About Column -->
+            <div class="col-md-4">
+                <h5 class="text-info fw-bold mb-3">HostelHub</h5>
+                <p class="text-light small">
+                    A comprehensive smart hostel management platform designed to simplify administration for owners and enhance comfort for residents.
+                </p>
+                <!-- Social Media Icons -->
+                <div class="d-flex gap-3 mt-3">
+                    <a href="https://facebook.com" target="_blank" class="text-info fs-5" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://twitter.com" target="_blank" class="text-info fs-5" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    <a href="https://instagram.com" target="_blank" class="text-info fs-5" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://linkedin.com" target="_blank" class="text-info fs-5" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://wa.me/918658302086" target="_blank" class="text-info fs-5" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links & Login Buttons -->
+            <div class="col-md-4">
+                <h5 class="text-info fw-bold mb-3">Quick Links & Portals</h5>
+                <ul class="list-unstyled small mb-3">
+                    <li class="mb-2"><a class="text-light text-decoration-none" asp-controller="Home" asp-action="Index">Home</a></li>
+                    @* <li class="mb-2"><a class="text-light text-decoration-none" asp-controller="Home" asp-action="About">About Us</a></li>
+                    <li class="mb-2"><a class="text-light text-decoration-none" asp-controller="Home" asp-action="Contact">Contact Us</a></li> *@
+                    <li class="mb-2"><a class="text-light text-decoration-none" asp-controller="Owner" asp-action="Register">Owner Register</a></li>
+                </ul>
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Owner" asp-action="Login" class="btn btn-outline-info btn-sm">Owner Login</a>
+                    <a asp-controller="ResidentLogin" asp-action="Login" class="btn btn-primary btn-sm">Resident Login</a>
+                </div>
+            </div>
+
+            <!-- Contact Support Column -->
+            <div class="col-md-4">
+                <h5 class="text-info fw-bold mb-3">Contact Support</h5>
+                <p class="text-light small mb-2"><i class="bi bi-envelope me-2 text-info"></i> <a href="mailto:swainpabitra9861@gmail.com" class="text-light text-decoration-none">swainpabitra9861@gmail.com</a></p>
+                <p class="text-light small mb-2"><i class="bi bi-telephone me-2 text-info"></i> <a href="tel:8658302086" class="text-light text-decoration-none">8658302086</a></p>
+                <p class="text-light small"><i class="bi bi-geo-alt me-2 text-info"></i> 123 Innovation Drive, Tech City</p>
+            </div>
+        </div>
+        <hr class="border-secondary my-4" />
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <p class="text-light small mb-0">&copy; 2026 HostelHub. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

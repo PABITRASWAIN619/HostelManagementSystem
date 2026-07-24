@@ -1,0 +1,57 @@
+﻿@model HostelManagementSystem.Models.DailyMenu
+
+@{
+    ViewData["Title"] = "Daily Menu";
+    Layout = "_DashboardLayout";
+}
+
+<h2>Daily Menu</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">
+    Update Today's Menu
+</a>
+
+<table class="table table-bordered">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Date</th>
+            <th>Breakfast</th>
+            <th>Lunch</th>
+            <th>Snacks</th>
+            <th>Dinner</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @if (Model != null)
+        {
+            <tr>
+                <td>@Model.MenuDate.ToString("dd MMM yyyy")</td>
+                <td>@Model.Breakfast</td>
+                <td>@Model.Lunch</td>
+                <td>@Model.Snacks</td>
+                <td>@Model.Dinner</td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+                </td>
+            </tr>
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center text-danger">
+                    No menu available for today.
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

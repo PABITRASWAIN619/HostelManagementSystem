@@ -1,0 +1,143 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.Payment>
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Payment Management";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+            <i class="bi bi-cash-coin text-success"></i>
+            Payment Management
+        </h2>
+
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i>
+            Collect Payment
+        </a>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+
+            @TempData["Success"]
+
+            <button class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+
+            <h5>No Payments Found</h5>
+
+            <p>
+                Click <strong>Collect Payment</strong> to add the first payment.
+            </p>
+
+        </div>
+    }
+    else
+    {
+
+        <div class="card shadow">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+                    Payment History
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Resident</th>
+
+                            <th>Room</th>
+
+                            <th>Amount</th>
+
+                            <th>Payment Date</th>
+
+                            <th>Payment Mode</th>
+
+                            <th>Remarks</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @{
+                            int i = 1;
+                        }
+
+                        @foreach (var payment in Model)
+                        {
+
+                            <tr>
+
+                                <td>@i</td>
+
+                                <td>
+                                    @payment.Resident.FullName
+                                </td>
+
+                                <td>
+                                    @payment.Resident.Bed.Room.RoomNumber
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-success fs-6">
+                                        ₹ @payment.Amount
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @payment.PaymentDate.ToString("dd-MM-yyyy")
+                                </td>
+
+                                <td>
+                                    @payment.PaymentMode
+                                </td>
+
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(payment.Remarks)
+                                        ? "-"
+                                        : payment.Remarks)
+                                </td>
+
+                            </tr>
+
+                            i++;
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    }
+
+</div>

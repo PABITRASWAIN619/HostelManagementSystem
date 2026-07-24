@@ -1,0 +1,265 @@
+﻿@model HostelManagementSystem.ViewModels.DashboardReportVM
+
+@{
+    ViewData["Title"] = "Owner Dashboard";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<!-- Custom Dashboard CSS -->
+<style>
+    .dashboard-card {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        border-radius: 10px;
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,0.15) !important;
+        }
+
+    .clickable-card {
+        text-decoration: none;
+    }
+
+    .notification-container {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1080;
+    }
+</style>
+
+<div class="container-fluid py-4">
+
+    @* <!-- Header & Notification Button -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold m-0">Owner Dashboard</h2>
+        <button type="button" class="btn btn-primary shadow-sm" onclick="triggerNotification()">
+            <i class="bi bi-bell-fill me-1"></i> Check Notifications
+        </button>
+    </div> *@
+
+    <!-- Top Statistics Row (Clickable Cards) -->
+    <div class="row g-4">
+        <div class="col-md-3">
+            <a asp-controller="Room" asp-action="Index" class="card dashboard-card clickable-card shadow-sm border-0 bg-primary text-white h-100">
+                <div class="card-body text-center">
+                    <h6>Total Rooms</h6>
+                    <h2>@Model.TotalRooms</h2>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="Room" asp-action="Index" class="card dashboard-card clickable-card shadow-sm border-0 bg-success text-white h-100">
+                <div class="card-body text-center">
+                    <h6>Total Beds</h6>
+                    <h2>@Model.TotalBeds</h2>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="Resident" asp-action="Index" class="card dashboard-card clickable-card shadow-sm border-0 bg-danger text-white h-100">
+                <div class="card-body text-center">
+                    <h6>Occupied Beds</h6>
+                    <h2>@Model.OccupiedBeds</h2>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="Room" asp-action="Index" class="card dashboard-card clickable-card shadow-sm border-0 bg-warning text-dark h-100">
+                <div class="card-body text-center">
+                    <h6>Available Beds</h6>
+                    <h2>@Model.AvailableBeds</h2>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Resident & Payment Metrics Row -->
+    <div class="row g-4 mt-1">
+        <div class="col-md-3">
+            <a asp-controller="Resident" asp-action="Index" class="card dashboard-card clickable-card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Active Residents</h6>
+                    <h2 class="text-success">@Model.ActiveResidents</h2>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="Resident" asp-action="Index" class="card dashboard-card clickable-card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Blocked Residents</h6>
+                    <h2 class="text-danger">@Model.BlockedResidents</h2>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="Payment" asp-action="Index" class="card dashboard-card clickable-card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Pending Payments</h6>
+                    <h2 class="text-warning">@Model.PendingPayments</h2>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card dashboard-card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Total Collection</h6>
+                    <h2>₹ @Model.TotalPayments</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Financial Status Row -->
+    <div class="row g-4 mt-1">
+        <div class="col-md-4">
+            <div class="card dashboard-card shadow-sm border-0 bg-warning text-dark h-100">
+                <div class="card-body text-center">
+                    <h6>Due Soon</h6>
+                    <h2>@Model.DueSoon</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card dashboard-card shadow-sm border-0 bg-danger text-white h-100">
+                <div class="card-body text-center">
+                    <h6>Over Due</h6>
+                    <h2>@Model.OverDue</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card dashboard-card shadow-sm border-0 bg-success text-white h-100">
+                <div class="card-body text-center">
+                    <h6>Paid Residents</h6>
+                    <h2>@Model.PaidResidents</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Residents Table -->
+    <div class="card shadow-sm mt-5 border-0">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Recent Residents</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Room</th>
+                            <th>Bed</th>
+                            <th>Payment Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.RecentResidents != null && Model.RecentResidents.Any())
+                        {
+                            foreach (var resident in Model.RecentResidents)
+                            {
+                                <tr>
+                                    <td>@resident.FullName</td>
+                                    <td>@(resident.Bed?.Room?.RoomNumber ?? "N/A")</td>
+                                    <td>@(resident.Bed?.BedNumber ?? "N/A")</td>
+                                    <td>@resident.NextPaymentDate.ToString("dd-MM-yyyy")</td>
+                                    <td>
+                                        @if (resident.IsBlocked)
+                                        {
+                                            <span class="badge bg-danger">Blocked</span>
+                                        }
+                                        else if (resident.IsActive)
+                                        {
+                                            <span class="badge bg-success">Active</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Left</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-3">No Resident Found</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Panel -->
+    <div class="card shadow-sm mt-4 border-0">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Quick Actions</h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <a asp-controller="Resident" asp-action="Create" class="btn btn-success w-100 py-2">
+                        Add Resident
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a asp-controller="Room" asp-action="Create" class="btn btn-primary w-100 py-2">
+                        Add Room
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a asp-controller="Payment" asp-action="Create" class="btn btn-warning w-100 py-2 text-dark">
+                        Collect Payment
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a asp-controller="Resident" asp-action="Index" class="btn btn-dark w-100 py-2">
+                        Manage Residents
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Notification Container Pop-up -->
+<div id="notificationWrapper" class="notification-container"></div>
+
+@section Scripts {
+    <script>
+        function triggerNotification() {
+            const wrapper = document.getElementById('notificationWrapper');
+            const alertId = 'alert-' + Date.now();
+
+            const alertHtml = `
+                <div id="${alertId}" class="alert alert-dark alert-dismissible fade show shadow-lg" role="alert">
+                    <i class="bi bi-info-circle-fill text-warning me-2"></i>
+                    You have <strong>@Model.PendingPayments</strong> pending payment(s) to process.
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+
+            wrapper.insertAdjacentHTML('beforeend', alertHtml);
+
+            // Auto remove notification after 4 seconds
+            setTimeout(() => {
+                const el = document.getElementById(alertId);
+                if (el) {
+                    el.remove();
+                }
+            }, 4000);
+        }
+    </script>
+}

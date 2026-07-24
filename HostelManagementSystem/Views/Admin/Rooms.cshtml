@@ -1,0 +1,96 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.Room>
+
+@{
+    ViewData["Title"] = "Rooms";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-primary text-white d-flex justify-content-between">
+
+        <h4 class="mb-0">
+            <i class="fa-solid fa-door-open"></i>
+            Room List
+        </h4>
+
+        <span class="badge bg-light text-dark">
+            Total Rooms : @Model.Count()
+        </span>
+
+    </div>
+
+    <div class="card-body">
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-warning">
+                No rooms found.
+            </div>
+        }
+        else
+        {
+
+            <table class="table table-hover table-bordered align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Room No</th>
+
+                        <th>Hostel</th>
+
+                        <th>Floor</th>
+
+                        <th>Total Beds</th>
+
+                        <th width="180">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                <strong>@item.RoomNumber</strong>
+                            </td>
+
+                            <td>
+                                @item.Hostel?.HostelName
+                            </td>
+
+                            <td>
+                                @item.Floor
+                            </td>
+
+                            <td>
+                                @item.TotalBeds
+                            </td>
+
+                            <td>
+
+                                <a asp-action="Beds"
+                                   asp-route-roomId="@item.Id">
+                                    View Beds
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        }
+
+    </div>
+
+</div>

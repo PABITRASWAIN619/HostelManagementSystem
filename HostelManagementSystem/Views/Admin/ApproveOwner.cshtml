@@ -1,0 +1,120 @@
+﻿@model HostelManagementSystem.Models.OwnerRequest
+
+
+@{
+    ViewData["Title"] = "Approve Owner";
+
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+
+        <div class="card shadow">
+
+
+            <div class="card-header bg-success text-white">
+
+                <h3>
+                    Approve Owner
+                </h3>
+
+            </div>
+
+
+
+            <div class="card-body">
+
+
+                <h5>
+                    @Model.OwnerName
+                </h5>
+
+
+                <p>
+                    <strong>Hostel:</strong>
+                    @Model.HostelName
+                </p>
+
+
+
+                <p>
+                    <strong>Email:</strong>
+                    @Model.Email
+                </p>
+
+
+
+                <hr />
+
+
+
+                <div class="alert alert-warning">
+
+                    <strong>Warning:</strong>
+
+                    System will automatically create owner account
+                    and send login password to owner's email.
+
+                </div>
+
+
+
+
+
+                <form asp-action="ApproveOwner"
+                      method="post">
+
+
+                    @Html.AntiForgeryToken()
+
+
+
+                    <input type="hidden"
+                           name="id"
+                           value="@Model.Id" />
+
+
+
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+
+                        Approve Owner
+
+
+                    </button>
+
+
+
+                    <a asp-action="OwnerRequests"
+                       class="btn btn-secondary">
+
+
+                        Cancel
+
+
+                    </a>
+
+
+
+
+                </form>
+
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>

@@ -1,0 +1,44 @@
+﻿@model HostelManagementSystem.Models.DailyMenu
+
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Edit Menu";
+}
+
+<h2>Edit Today's Menu</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="HostelId" type="hidden" />
+    <input asp-for="MenuDate" type="hidden" />
+
+    <div class="mb-3">
+        <label asp-for="Breakfast"></label>
+        <input asp-for="Breakfast" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Lunch"></label>
+        <input asp-for="Lunch" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Snacks"></label>
+        <input asp-for="Snacks" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Dinner"></label>
+        <input asp-for="Dinner" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Update Menu
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

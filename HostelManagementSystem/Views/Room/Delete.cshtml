@@ -1,0 +1,43 @@
+﻿@model HostelManagementSystem.Models.Room
+
+@{
+    ViewData["Title"] = "Delete Room";
+}
+
+<div class="container mt-5">
+
+    <div class="alert alert-danger">
+
+        <h3>Delete Room</h3>
+
+        <hr />
+
+        <h4>
+
+            Are you sure you want to delete
+
+            <b>@Model.RoomNumber</b> ?
+
+        </h4>
+
+        <form asp-action="Delete">
+
+            <input type="hidden" asp-for="Id" />
+
+            <button class="btn btn-danger">
+
+                Delete
+
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

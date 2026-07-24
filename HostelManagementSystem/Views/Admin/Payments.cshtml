@@ -1,0 +1,143 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.Payment>
+
+@{
+    ViewData["Title"] = "Payments";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-success text-white d-flex justify-content-between">
+
+        <h4 class="mb-0">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            Payment History
+        </h4>
+
+        <span class="badge bg-light text-dark">
+            Total Payments : @Model.Count()
+        </span>
+
+    </div>
+
+    <div class="card-body">
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-warning">
+                No payment records found.
+            </div>
+        }
+        else
+        {
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Resident</th>
+
+                        <th>Hostel</th>
+
+                        <th>Amount</th>
+
+                        <th>Payment Mode</th>
+
+                        <th>Date</th>
+
+                        <th>Status</th>
+
+                        <th width="180">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @{
+                        int i = 1;
+                    }
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@i</td>
+
+                            <td>
+
+                                <strong>@item.Resident?.FullName</strong><br />
+
+                                <small>@item.Resident?.PhoneNumber</small>
+
+                            </td>
+
+                            <td>
+
+                                @item.Hostel?.HostelName
+
+                            </td>
+
+                            <td>
+
+                                ₹ @item.Amount.ToString("N2")
+
+                            </td>
+
+                            <td>
+
+                                @item.PaymentMode
+
+                            </td>
+
+                            <td>
+
+                                @item.PaymentDate.ToString("dd MMM yyyy")
+
+                            </td>
+
+                            <td>
+
+                                @if (item.Status == "Paid")
+                                {
+                                    <span class="badge bg-success">
+                                        Paid
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        Pending
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <a asp-action="Payments"
+                                   asp-route-residentId="@item.Id">
+                                    View Payments
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        i++;
+                    }
+
+                </tbody>
+
+            </table>
+
+        }
+
+    </div>
+
+</div>

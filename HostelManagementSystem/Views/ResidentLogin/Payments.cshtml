@@ -1,0 +1,90 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.Payment>
+
+@{
+    ViewData["Title"] = "My Payments";
+    Layout = "~/Views/Shared/_ResidentLayout.cshtml";
+}
+
+<div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">
+            <i class="bi bi-credit-card"></i>
+            My Payment History
+        </h4>
+    </div>
+
+    <div class="card-body">
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-warning">
+                No payment records found.
+            </div>
+        }
+        else
+        {
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Date</th>
+
+                        <th>Amount</th>
+
+                        <th>Payment Mode</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @{
+                        int i = 1;
+                    }
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@i</td>
+
+                            <td>@item.PaymentDate.ToString("dd MMM yyyy")</td>
+
+                            <td>₹ @item.Amount.ToString("N2")</td>
+
+                            <td>@item.PaymentMode</td>
+
+                            <td>
+
+                                @if (item.Status == "Paid")
+                                {
+                                    <span class="badge bg-success">Paid</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Pending</span>
+                                }
+
+                            </td>
+
+                        </tr>
+
+                        i++;
+                    }
+
+                </tbody>
+
+            </table>
+        }
+
+    </div>
+
+</div>

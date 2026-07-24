@@ -1,0 +1,106 @@
+﻿<div id="sidebar" class="sidebar">
+
+    <div class="sidebar-header">
+        <i class="bi bi-buildings-fill fs-2"></i>
+        <span class="logo-text">HostelHub</span>
+    </div>
+
+    <ul class="nav flex-column mt-4">
+
+        <li class="nav-item">
+            <a asp-controller="Dashboard" asp-action="Index" class="nav-link">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        @* <li class="nav-item">
+            <a asp-controller="Hostel" asp-action="Create" class="nav-link">
+                <i class="bi bi-house-door-fill"></i>
+                <span>Hostel</span>
+            </a>
+        </li> *@
+
+        <li class="nav-item">
+            <a asp-controller="Room" asp-action="Index" class="nav-link">
+                <i class="bi bi-door-open-fill"></i>
+                <span>Rooms</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a asp-controller="Bed" asp-action="Index" class="nav-link">
+                <i class="bi bi-grid-3x3-gap-fill"></i>
+                <span>Beds</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a asp-controller="Resident" asp-action="Index" class="nav-link">
+                <i class="bi bi-people-fill"></i>
+                <span>Residents</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a asp-controller="Resident" asp-action="Create" class="nav-link">
+                <i class="bi bi-box-arrow-in-right"></i>
+                <span>Check In</span>
+            </a>
+        </li>
+
+        
+
+        <li class="nav-item">
+            <a asp-controller="Payment" asp-action="Index" class="nav-link">
+                <i class="bi bi-cash-stack"></i>
+                <span>Payments</span>
+            </a>
+        </li>
+        <li class="nav-item">
+
+            <a asp-controller="Rules"
+               asp-action="Index"
+               class="nav-link">
+
+                <i class="bi bi-list-check"></i>
+
+                Hostel Rules
+
+            </a>
+
+        </li>
+        <li class="nav-item">
+            <a asp-controller="DailyMenu"
+               asp-action="Index"
+               class="nav-link">
+                <i class="bi bi-cup-hot"></i>
+                Daily Menu
+            </a>
+        </li>
+        <li class="nav-item">
+            <a asp-controller="Owner"
+               asp-action="CollectMoney"
+               class="nav-link">
+                <i class="fas fa-money-bill-wave"></i>
+                Collect Money
+            </a>
+        </li>
+        <li>
+            <a asp-controller="Owner"
+               asp-action="SupportMessages">
+                <i class="bi bi-headset"></i>
+                Support Messages
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a asp-controller="Report" asp-action="Index" class="nav-link">
+                <i class="bi bi-bar-chart-fill"></i>
+                <span>Reports</span>
+            </a>
+        </li>
+
+    </ul>
+
+</div>

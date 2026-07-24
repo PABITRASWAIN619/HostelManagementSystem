@@ -1,0 +1,80 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Owners";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h2>Owners</h2>
+
+    <a asp-controller="Owner"
+       asp-action="Register"
+       class="btn btn-primary">
+        <i class="fa fa-plus"></i> Add Owner
+    </a>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th width="220">Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.FullName</td>
+
+                        <td>@item.Email</td>
+
+                        <td>@item.PhoneNumber</td>
+
+                        <td>
+
+                            <a asp-action="OwnerDetails"
+                               asp-route-id="@item.Id"
+                               class="btn btn-info btn-sm">
+                                <i class="fa fa-eye"></i> View
+                            </a>
+
+                            <a asp-action="EditOwner"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm">
+                                <i class="fa fa-edit"></i> Edit
+                            </a>
+
+                            <a asp-action="DeleteOwner"
+                               asp-route-id="@item.Id"
+                               class="btn btn-danger btn-sm">
+                                <i class="fa fa-trash"></i> Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

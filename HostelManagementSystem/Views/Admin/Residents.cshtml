@@ -1,0 +1,188 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.Resident>
+
+@{
+    ViewData["Title"] = "Residents";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-primary text-white d-flex justify-content-between">
+
+        <h4 class="mb-0">
+            <i class="fa-solid fa-users"></i>
+            Residents
+        </h4>
+
+        <span class="badge bg-light text-dark">
+            Total : @Model.Count()
+        </span>
+
+    </div>
+
+    <div class="card-body">
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-warning">
+                No Residents Found.
+            </div>
+        }
+        else
+        {
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Photo</th>
+
+                        <th>Name</th>
+
+                        <th>Phone</th>
+
+                        <th>Room</th>
+
+                        <th>Bed</th>
+
+                        <th>Status</th>
+
+                        <th width="300">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+
+                        <tr>
+
+                            <td>
+
+                                @if (!string.IsNullOrEmpty(item.PhotoPath))
+                                {
+                                    <img src="@item.PhotoPath"
+                                         width="55"
+                                         height="55"
+                                         class="rounded-circle border" />
+                                }
+                                else
+                                {
+                                    <img src="https://ui-avatars.com/api/?name=@item.FullName"
+                                         width="55"
+                                         height="55"
+                                         class="rounded-circle border" />
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <strong>@item.FullName</strong><br />
+
+                                @item.Email
+
+                            </td>
+
+                            <td>
+
+                                @item.PhoneNumber
+
+                            </td>
+
+                            <td>
+
+                                @item.Bed?.Room?.RoomNumber
+
+                            </td>
+
+                            <td>
+
+                                @item.Bed?.BedNumber
+
+                            </td>
+
+                            <td>
+
+                                @if (item.IsBlocked)
+                                {
+                                    <span class="badge bg-danger">
+                                        Blocked
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">
+                                        Active
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <a asp-action="ResidentDetails"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-primary btn-sm">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                    Details
+
+                                </a>
+
+                                @if (!item.IsBlocked)
+                                {
+                                    <a asp-action="BlockResident"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-danger btn-sm">
+
+                                        <i class="fa-solid fa-ban"></i>
+
+                                        Block
+
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a asp-action="UnblockResident"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-success btn-sm">
+
+                                        <i class="fa-solid fa-check"></i>
+
+                                        Unblock
+
+                                    </a>
+                                }
+
+                                <a asp-action="CheckoutResident"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-warning btn-sm">
+
+                                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                                    Checkout
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        }
+
+    </div>
+
+</div>

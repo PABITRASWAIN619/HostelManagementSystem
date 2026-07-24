@@ -1,0 +1,54 @@
+﻿@model HostelManagementSystem.Models.Rule
+
+@{
+    ViewData["Title"] = "Add Rule";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<h2>Add Hostel Rule</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Rule Title
+        </label>
+
+        <input asp-for="Title" class="form-control" />
+
+        <span asp-validation-for="Title" class="text-danger"></span>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Description
+        </label>
+
+        <textarea asp-for="Description"
+                  class="form-control"
+                  rows="5"></textarea>
+
+        <span asp-validation-for="Description"
+              class="text-danger"></span>
+
+    </div>
+
+    <button class="btn btn-success">
+        Save Rule
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

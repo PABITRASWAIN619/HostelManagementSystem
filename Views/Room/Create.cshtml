@@ -1,0 +1,214 @@
+﻿@model HostelManagementSystem.Models.Room
+
+@{
+    ViewData["Title"] = "Create Room";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3>
+                <i class="bi bi-door-open-fill"></i>
+                Create Room
+            </h3>
+        </div>
+
+
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+
+                <div class="row">
+
+
+                    <!-- Room Number -->
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="RoomNumber" class="form-label">
+                            Room Number
+                        </label>
+
+                        <input asp-for="RoomNumber" class="form-control" />
+
+                        <span asp-validation-for="RoomNumber"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- Floor -->
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="Floor" class="form-label">
+                            Floor
+                        </label>
+
+                        <input asp-for="Floor" class="form-control" />
+
+                        <span asp-validation-for="Floor"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- Total Beds -->
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="TotalBeds" class="form-label">
+                            Number of Beds
+                        </label>
+
+                        <input asp-for="TotalBeds"
+                               class="form-control"
+                               type="number"
+                               min="1" />
+
+                        <span asp-validation-for="TotalBeds"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- Room Type -->
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="RoomType" class="form-label">
+                            Room Type
+                        </label>
+
+
+                        <select asp-for="RoomType"
+                                class="form-select">
+
+                            <option value="">
+                                -- Select Room Type --
+                            </option>
+
+                            <option value="Single">
+                                Single
+                            </option>
+
+                            <option value="Double">
+                                Double
+                            </option>
+
+                            <option value="Triple">
+                                Triple
+                            </option>
+
+                            <option value="Dormitory">
+                                Dormitory
+                            </option>
+
+                        </select>
+
+
+                        <span asp-validation-for="RoomType"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- Rent -->
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="MonthlyRent"
+                               class="form-label">
+                            Monthly Rent
+                        </label>
+
+
+                        <input asp-for="MonthlyRent"
+                               class="form-control"
+                               type="number"
+                               step="0.01" />
+
+
+                        <span asp-validation-for="MonthlyRent"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+
+
+                    <!-- Active -->
+                    <div class="col-md-6 mb-3 mt-4">
+
+                        <div class="form-check">
+
+
+                            <input asp-for="IsActive"
+                                   class="form-check-input" />
+
+
+                            <label asp-for="IsActive"
+                                   class="form-check-label">
+
+                                Active Room
+
+                            </label>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Hostel Hidden -->
+                    <input asp-for="HostelId"
+                           type="hidden" />
+
+
+                </div>
+
+
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    <i class="bi bi-check-circle"></i>
+                    Save Room
+
+                </button>
+
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Back
+
+                </a>
+
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}
