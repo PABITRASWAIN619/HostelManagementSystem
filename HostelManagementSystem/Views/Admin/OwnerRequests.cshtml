@@ -1,0 +1,443 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.OwnerRequest>
+
+@{
+    ViewData["Title"] = "Owner Requests";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <!-- =========================================
+         PAGE HEADER
+    ========================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+
+                <i class="fa-solid fa-user-clock text-primary me-2"></i>
+
+                Owner Requests
+
+            </h2>
+
+            <p class="text-muted mb-0">
+
+                Review and manage hostel owner registration requests.
+
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <span class="badge bg-primary fs-6 px-3 py-2">
+
+                <i class="fa-solid fa-users me-1"></i>
+
+                @(Model?.Count() ?? 0) Requests
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         SUCCESS MESSAGE
+    ========================================== -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm">
+
+            <i class="fa-solid fa-circle-check me-2"></i>
+
+            @TempData["Success"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+
+    <!-- =========================================
+         ERROR MESSAGE
+    ========================================== -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm">
+
+            <i class="fa-solid fa-circle-exclamation me-2"></i>
+
+            @TempData["Error"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+
+    <!-- =========================================
+         REQUEST TABLE CARD
+    ========================================== -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white py-3">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h5 class="mb-0 fw-bold">
+
+                    <i class="fa-solid fa-list-check text-primary me-2"></i>
+
+                    Registration Requests
+
+                </h5>
+
+            </div>
+
+        </div>
+
+
+        <div class="card-body p-0">
+
+
+            @if (Model != null && Model.Any())
+            {
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th class="px-3">
+                                    #
+                                </th>
+
+                                <th>
+                                    Owner
+                                </th>
+
+                                <th>
+                                    Hostel
+                                </th>
+
+                                <th>
+                                    Contact
+                                </th>
+
+                                <th>
+                                    Request Date
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th class="text-center">
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            @{
+                                int count = 1;
+                            }
+
+
+                            @foreach (var item in Model)
+                            {
+
+                                <tr>
+
+                                    <!-- NUMBER -->
+
+                                    <td class="px-3 fw-bold text-muted">
+
+                                        @count
+
+                                    </td>
+
+
+                                    <!-- OWNER -->
+
+                                    <td>
+
+                                        <div class="d-flex align-items-center">
+
+                                            <div class="rounded-circle bg-primary text-white
+                                                d-flex align-items-center justify-content-center me-3"
+                                                 style="width:45px;height:45px;">
+
+                                                <i class="fa-solid fa-user"></i>
+
+                                            </div>
+
+
+                                            <div>
+
+                                                <div class="fw-bold">
+
+                                                    @item.OwnerName
+
+                                                </div>
+
+                                                <small class="text-muted">
+
+                                                    Owner
+
+                                                </small>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- HOSTEL -->
+
+                                    <td>
+
+                                        <div class="fw-semibold">
+
+                                            <i class="fa-solid fa-building text-primary me-1"></i>
+
+                                            @item.HostelName
+
+                                        </div>
+
+                                        <small class="text-muted">
+
+                                            @item.HostelType
+
+                                        </small>
+
+                                    </td>
+
+
+                                    <!-- CONTACT -->
+
+                                    <td>
+
+                                        <div>
+
+                                            <i class="fa-solid fa-envelope text-primary me-1"></i>
+
+                                            @item.Email
+
+                                        </div>
+
+                                        <small>
+
+                                            <i class="fa-solid fa-phone text-success me-1"></i>
+
+                                            @item.PhoneNumber
+
+                                        </small>
+
+                                    </td>
+
+
+                                    <!-- DATE -->
+
+                                    <td>
+
+                                        <i class="fa-solid fa-calendar-days text-muted me-1"></i>
+
+                                        @item.RequestDate.ToString("dd-MM-yyyy")
+
+                                        <br />
+
+                                        <small class="text-muted">
+
+                                            @item.RequestDate.ToString("hh:mm tt")
+
+                                        </small>
+
+                                    </td>
+
+
+                                    <!-- STATUS -->
+
+                                    <td>
+
+                                        @if (item.IsApproved)
+                                        {
+
+                                            <span class="badge bg-success px-3 py-2">
+
+                                                <i class="fa-solid fa-check me-1"></i>
+
+                                                Approved
+
+                                            </span>
+
+                                        }
+                                        else
+                                        {
+
+                                            <span class="badge bg-warning text-dark px-3 py-2">
+
+                                                <i class="fa-solid fa-clock me-1"></i>
+
+                                                Pending
+
+                                            </span>
+
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ACTIONS -->
+
+                                    <td class="text-center">
+
+                                        <div class="d-flex justify-content-center gap-1">
+
+
+                                            <!-- VIEW -->
+
+                                            <a asp-controller="Admin"
+                                               asp-action="RequestDetails"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-primary btn-sm"
+                                               title="View Details">
+
+                                                <i class="fa-solid fa-eye"></i>
+
+                                                View
+
+                                            </a>
+
+
+                                            <!-- APPROVE -->
+                                            @if (!item.IsApproved)
+                                            {
+
+                                                <form asp-controller="Admin"
+                                                      asp-action="ApproveOwner"
+                                                      method="post"
+                                                      class="d-inline"
+                                                      onsubmit="return confirm('Are you sure you want to approve this owner?');">
+
+                                                    @Html.AntiForgeryToken()
+
+                                                    <input type="hidden"
+                                                           name="id"
+                                                           value="@item.Id" />
+
+                                                    <button type="submit"
+                                                            class="btn btn-success btn-sm"
+                                                            title="Approve Owner">
+
+                                                        <i class="fa-solid fa-check"></i>
+
+                                                        Approve
+
+                                                    </button>
+
+                                                </form>
+
+
+                                                <!-- REJECT -->
+
+                                                <form asp-controller="Admin"
+                                                      asp-action="RejectOwner"
+                                                      method="post"
+                                                      class="d-inline"
+                                                      onsubmit="return confirm('Are you sure you want to reject this request?');">
+
+                                                    @Html.AntiForgeryToken()
+
+                                                    <input type="hidden"
+                                                           name="id"
+                                                           value="@item.Id" />
+
+                                                    <button type="submit"
+                                                            class="btn btn-danger btn-sm"
+                                                            title="Reject Owner">
+
+                                                        <i class="fa-solid fa-xmark"></i>
+
+                                                        Reject
+
+                                                    </button>
+
+                                                </form>
+
+                                            }
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                                count++;
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            }
+            else
+            {
+
+                <!-- EMPTY STATE -->
+
+                <div class="text-center p-5">
+
+                    <div class="mb-3">
+
+                        <i class="fa-solid fa-inbox text-muted"
+                           style="font-size:60px;">
+                        </i>
+
+                    </div>
+
+                    <h4 class="fw-bold">
+
+                        No Owner Requests
+
+                    </h4>
+
+                    <p class="text-muted">
+
+                        There are currently no owner registration requests.
+
+                    </p>
+
+                </div>
+
+            }
+
+        </div>
+
+    </div>
+
+</div>

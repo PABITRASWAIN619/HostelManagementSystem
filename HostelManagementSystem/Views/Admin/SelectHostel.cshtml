@@ -1,0 +1,63 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.Hostel>
+
+@{
+    ViewData["Title"] = "Select Hostel";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3>Select Hostel</h3>
+        </div>
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-warning">
+                    No hostel found.
+                </div>
+            }
+            else
+            {
+                <div class="row">
+
+                    @foreach (var hostel in Model)
+                    {
+                        <div class="col-md-4 mb-4">
+
+                            <div class="card border-primary shadow-sm">
+
+                                <div class="card-body text-center">
+
+                                    <h5>@hostel.HostelName</h5>
+
+                                    <p>@hostel.City</p>
+
+                                    <a asp-controller="Admin"
+                                       asp-action="Rooms"
+                                       asp-route-hostelId="@hostel.Id"
+                                       class="btn btn-primary">
+
+                                        View Rooms
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,993 @@
+﻿@{
+    ViewData["Title"] = "Settings";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+
+    /* =========================================
+           SETTINGS PAGE
+        ========================================= */
+
+    .settings-page {
+        animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+    /* =========================================
+           PAGE HEADER
+        ========================================= */
+
+    .settings-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+        .settings-header h2 {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .settings-header p {
+            margin-bottom: 0;
+            color: #6c757d;
+        }
+
+
+    /* =========================================
+           PROFILE CARD
+        ========================================= */
+
+    .profile-card {
+        border: none;
+        border-radius: 18px;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+        .profile-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12) !important;
+        }
+
+    .profile-cover {
+        height: 100px;
+        background: linear-gradient(135deg, #0d6efd, #6610f2);
+    }
+
+    .profile-body {
+        margin-top: -55px;
+        position: relative;
+    }
+
+    .profile-image {
+        width: 110px;
+        height: 110px;
+        object-fit: cover;
+        border: 5px solid white;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    .online-dot {
+        width: 16px;
+        height: 16px;
+        background: #198754;
+        border: 3px solid white;
+        border-radius: 50%;
+        position: absolute;
+        bottom: 8px;
+        right: calc(50% - 55px);
+    }
+
+
+    /* =========================================
+           CARDS
+        ========================================= */
+
+    .settings-card {
+        border: none;
+        border-radius: 16px;
+        transition: 0.3s;
+        height: 100%;
+    }
+
+        .settings-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.10) !important;
+        }
+
+    .card-title-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+
+
+    /* =========================================
+           SETTING ITEMS
+        ========================================= */
+
+    .setting-item {
+        display: flex;
+        align-items: center;
+        padding: 16px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: #212529;
+        transition: 0.25s;
+        margin-bottom: 8px;
+    }
+
+        .setting-item:hover {
+            background: #f5f7fa;
+            transform: translateX(5px);
+            color: #0d6efd;
+        }
+
+    .setting-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 14px;
+        flex-shrink: 0;
+    }
+
+    .setting-content {
+        flex: 1;
+    }
+
+    .setting-title {
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+
+    .setting-description {
+        font-size: 13px;
+        color: #6c757d;
+    }
+
+    .setting-arrow {
+        color: #adb5bd;
+    }
+
+
+    /* =========================================
+           SYSTEM INFORMATION
+        ========================================= */
+
+    .system-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+        .system-row:last-child {
+            border-bottom: none;
+        }
+
+    .system-label {
+        color: #6c757d;
+    }
+
+    .system-value {
+        font-weight: 600;
+    }
+
+
+    /* =========================================
+           SECURITY STATUS
+        ========================================= */
+
+    .security-status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px;
+        background: #f8f9fa;
+        border-radius: 12px;
+    }
+
+    .security-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    /* =========================================
+           DANGER ZONE
+        ========================================= */
+
+    .danger-zone {
+        border: 1px solid #f5c2c7;
+        background: #fff5f5;
+        border-radius: 16px;
+    }
+
+        .danger-zone .btn {
+            transition: 0.25s;
+        }
+
+            .danger-zone .btn:hover {
+                transform: translateY(-2px);
+            }
+
+
+    /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+    @@media (max-width: 768px) {
+
+        .settings-header {
+            display: block;
+        }
+
+            .settings-header .btn {
+                margin-top: 15px;
+            }
+
+        .profile-cover {
+            height: 80px;
+        }
+    }
+</style>
+
+
+<div class="settings-page">
+
+
+    <!-- =========================================
+         PAGE HEADER
+    ========================================= -->
+
+    <div class="settings-header">
+
+        <div>
+
+            <h2>
+
+                <i class="fa-solid fa-gear text-primary me-2"></i>
+
+                Admin Settings
+
+            </h2>
+
+            <p>
+                Manage your administrator account and HostelHub system.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <span class="badge bg-success px-3 py-2">
+
+                <i class="fa-solid fa-circle-check me-1"></i>
+
+                System Online
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         TOP SECTION
+    ========================================= -->
+
+    <div class="row g-4 mb-4">
+
+
+        <!-- =====================================
+             PROFILE
+        ====================================== -->
+
+        <div class="col-xl-4 col-lg-5">
+
+
+            <div class="card profile-card shadow-sm">
+
+
+                <!-- COVER -->
+
+                <div class="profile-cover"></div>
+
+
+                <div class="card-body text-center profile-body">
+
+
+                    <!-- PROFILE IMAGE -->
+
+                    <div class="position-relative d-inline-block">
+
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=0d6efd&color=fff&size=200"
+                             class="rounded-circle profile-image"
+                             alt="Admin Profile" />
+
+                        <span class="online-dot"></span>
+
+                    </div>
+
+
+                    <!-- NAME -->
+
+                    <h4 class="fw-bold mt-3 mb-1">
+
+                        @(User.Identity?.Name ?? "Administrator")
+
+                    </h4>
+
+
+                    <!-- ROLE -->
+
+                    <p class="text-muted mb-2">
+
+                        <i class="fa-solid fa-shield-halved text-primary me-1"></i>
+
+                        Super Administrator
+
+                    </p>
+
+
+                    <!-- EMAIL -->
+
+                    <p class="small text-muted">
+
+                        <i class="fa-solid fa-envelope me-1"></i>
+
+                        @(User.Identity?.Name ?? "admin@hostelhub.com")
+
+                    </p>
+
+
+                    <!-- STATUS -->
+
+                    <div class="mb-3">
+
+                        <span class="badge bg-success-subtle text-success px-3 py-2">
+
+                            <i class="fa-solid fa-circle me-1"></i>
+
+                            Active Account
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- PROFILE BUTTON -->
+
+                    <a asp-action="Profile"
+                       class="btn btn-primary w-100">
+
+                        <i class="fa-solid fa-user-pen me-2"></i>
+
+                        Edit Profile
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             SECURITY
+        ====================================== -->
+
+        <div class="col-xl-8 col-lg-7">
+
+
+            <div class="card settings-card shadow-sm">
+
+
+                <div class="card-body p-4">
+
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="card-title-icon bg-primary-subtle text-primary me-3">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h5 class="fw-bold mb-1">
+
+                                Account Security
+
+                            </h5>
+
+                            <p class="text-muted mb-0 small">
+
+                                Protect your administrator account.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <a asp-action="ChangePassword"
+                       class="setting-item">
+
+                        <div class="setting-icon bg-warning-subtle text-warning">
+
+                            <i class="fa-solid fa-key"></i>
+
+                        </div>
+
+
+                        <div class="setting-content">
+
+                            <div class="setting-title">
+
+                                Change Password
+
+                            </div>
+
+                            <div class="setting-description">
+
+                                Update your administrator password regularly.
+
+                            </div>
+
+                        </div>
+
+
+                        <i class="fa-solid fa-chevron-right setting-arrow"></i>
+
+                    </a>
+
+
+                    <!-- PROFILE -->
+
+                    <a asp-action="Profile"
+                       class="setting-item">
+
+                        <div class="setting-icon bg-primary-subtle text-primary">
+
+                            <i class="fa-solid fa-user"></i>
+
+                        </div>
+
+
+                        <div class="setting-content">
+
+                            <div class="setting-title">
+
+                                Personal Information
+
+                            </div>
+
+                            <div class="setting-description">
+
+                                Update your name, email and phone number.
+
+                            </div>
+
+                        </div>
+
+
+                        <i class="fa-solid fa-chevron-right setting-arrow"></i>
+
+                    </a>
+
+
+                    <!-- LOGIN SECURITY -->
+
+                    <div class="security-status mt-3">
+
+                        <div class="security-icon bg-success-subtle text-success">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Identity Authentication
+                            </strong>
+
+                            <div class="small text-muted">
+
+                                ASP.NET Core Identity is protecting your account.
+
+                            </div>
+
+                        </div>
+
+                        <span class="badge bg-success ms-auto">
+
+                            Secure
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         MANAGEMENT + SYSTEM
+    ========================================= -->
+
+    <div class="row g-4 mb-4">
+
+
+        <!-- =====================================
+             MANAGEMENT
+        ====================================== -->
+
+        <div class="col-lg-7">
+
+
+            <div class="card settings-card shadow-sm">
+
+
+                <div class="card-body p-4">
+
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="card-title-icon bg-success-subtle text-success me-3">
+
+                            <i class="fa-solid fa-sliders"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h5 class="fw-bold mb-1">
+
+                                Management
+
+                            </h5>
+
+                            <p class="text-muted mb-0 small">
+
+                                Quickly access important admin modules.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="row g-2">
+
+
+                        <!-- OWNER REQUESTS -->
+
+                        <div class="col-md-6">
+
+                            <a asp-action="OwnerRequests"
+                               class="setting-item">
+
+                                <div class="setting-icon bg-warning-subtle text-warning">
+
+                                    <i class="fa-solid fa-user-clock"></i>
+
+                                </div>
+
+                                <div class="setting-content">
+
+                                    <div class="setting-title">
+
+                                        Owner Requests
+
+                                    </div>
+
+                                    <div class="setting-description">
+
+                                        Review pending registrations.
+
+                                    </div>
+
+                                </div>
+
+                                <i class="fa-solid fa-chevron-right setting-arrow"></i>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- OWNERS -->
+
+                        <div class="col-md-6">
+
+                            <a asp-action="Owners"
+                               class="setting-item">
+
+                                <div class="setting-icon bg-primary-subtle text-primary">
+
+                                    <i class="fa-solid fa-users"></i>
+
+                                </div>
+
+                                <div class="setting-content">
+
+                                    <div class="setting-title">
+
+                                        Manage Owners
+
+                                    </div>
+
+                                    <div class="setting-description">
+
+                                        View and manage hostel owners.
+
+                                    </div>
+
+                                </div>
+
+                                <i class="fa-solid fa-chevron-right setting-arrow"></i>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- HOSTELS -->
+
+                        <div class="col-md-6">
+
+                            <a asp-action="Hostels"
+                               class="setting-item">
+
+                                <div class="setting-icon bg-info-subtle text-info">
+
+                                    <i class="fa-solid fa-building"></i>
+
+                                </div>
+
+                                <div class="setting-content">
+
+                                    <div class="setting-title">
+
+                                        Manage Hostels
+
+                                    </div>
+
+                                    <div class="setting-description">
+
+                                        View registered hostels.
+
+                                    </div>
+
+                                </div>
+
+                                <i class="fa-solid fa-chevron-right setting-arrow"></i>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- REPORTS -->
+
+                        <div class="col-md-6">
+
+                            <a asp-action="Reports"
+                               class="setting-item">
+
+                                <div class="setting-icon bg-success-subtle text-success">
+
+                                    <i class="fa-solid fa-chart-pie"></i>
+
+                                </div>
+
+                                <div class="setting-content">
+
+                                    <div class="setting-title">
+
+                                        Reports
+
+                                    </div>
+
+                                    <div class="setting-description">
+
+                                        View system statistics and income.
+
+                                    </div>
+
+                                </div>
+
+                                <i class="fa-solid fa-chevron-right setting-arrow"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             SYSTEM INFORMATION
+        ====================================== -->
+
+        <div class="col-lg-5">
+
+
+            <div class="card settings-card shadow-sm">
+
+
+                <div class="card-body p-4">
+
+
+                    <div class="d-flex align-items-center mb-3">
+
+                        <div class="card-title-icon bg-dark text-white me-3">
+
+                            <i class="fa-solid fa-server"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h5 class="fw-bold mb-1">
+
+                                System Information
+
+                            </h5>
+
+                            <p class="text-muted mb-0 small">
+
+                                HostelHub environment details.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="system-row">
+
+                        <span class="system-label">
+
+                            Application
+
+                        </span>
+
+                        <span class="system-value">
+
+                            HostelHub
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="system-row">
+
+                        <span class="system-label">
+
+                            Version
+
+                        </span>
+
+                        <span class="system-value">
+
+                            1.0.0
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="system-row">
+
+                        <span class="system-label">
+
+                            Framework
+
+                        </span>
+
+                        <span class="system-value">
+
+                            ASP.NET Core MVC
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="system-row">
+
+                        <span class="system-label">
+
+                            Database
+
+                        </span>
+
+                        <span class="system-value">
+
+                            SQL Server
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="system-row">
+
+                        <span class="system-label">
+
+                            Authentication
+
+                        </span>
+
+                        <span class="system-value">
+
+                            ASP.NET Identity
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="mt-3">
+
+                        <span class="badge bg-success w-100 py-2">
+
+                            <i class="fa-solid fa-circle-check me-1"></i>
+
+                            All Systems Operational
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         DANGER ZONE
+    ========================================= -->
+
+    <div class="card danger-zone shadow-sm mb-4">
+
+
+        <div class="card-body p-4">
+
+
+            <div class="row align-items-center">
+
+
+                <div class="col-md-8">
+
+
+                    <h5 class="text-danger fw-bold">
+
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+
+                        Account Actions
+
+                    </h5>
+
+
+                    <p class="text-muted mb-0">
+
+                        Sign out of the HostelHub administrator account.
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+
+                    <!-- CORRECT LOGOUT -->
+
+                    <form asp-controller="Admin"
+                          asp-action="Logout"
+                          method="post"
+                          class="d-inline">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="btn btn-danger px-4">
+
+                            <i class="fa-solid fa-right-from-bracket me-2"></i>
+
+                            Logout
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <div class="text-center text-muted small pb-3">
+
+        <i class="fa-solid fa-shield-halved me-1"></i>
+
+        HostelHub Management System
+
+        <span class="mx-2">•</span>
+
+        Version 1.0.0
+
+    </div>
+
+
+</div>

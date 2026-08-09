@@ -1,0 +1,175 @@
+﻿
+@model HostelManagementSystem.Models.Payment
+
+@{
+    ViewData["Title"] = "Collect Payment";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+        <h3>
+            <i class="bi bi-cash-coin"></i>
+            Collect Payment
+        </h3>
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+            <div class="row">
+
+                <!-- RESIDENT -->
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="ResidentId" class="form-label"></label>
+
+                    <select asp-for="ResidentId"
+                            asp-items="ViewBag.Residents"
+                            class="form-select"
+                            id="ResidentId">
+
+                        <option value="">-- Select Resident --</option>
+
+                    </select>
+
+                    <span asp-validation-for="ResidentId"
+                          class="text-danger"></span>
+
+                </div>
+
+
+                <!-- AMOUNT -->
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Amount" class="form-label"></label>
+
+                    <input asp-for="Amount"
+                           id="Amount"
+                           class="form-control" />
+
+                    <span asp-validation-for="Amount"
+                          class="text-danger"></span>
+
+                </div>
+
+
+                <!-- PAYMENT DATE -->
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="PaymentDate"
+                           class="form-label"></label>
+
+                    <input asp-for="PaymentDate"
+                           type="date"
+                           class="form-control" />
+
+                    <span asp-validation-for="PaymentDate"
+                          class="text-danger"></span>
+
+                </div>
+
+
+                <!-- PAYMENT MODE -->
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="PaymentMode"
+                           class="form-label"></label>
+
+                    <select asp-for="PaymentMode"
+                            class="form-select">
+
+                        <option value="">-- Select Mode --</option>
+
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Card</option>
+                        <option value="Net Banking">Net Banking</option>
+                        <option value="Cheque">Cheque</option>
+
+                    </select>
+
+                    <span asp-validation-for="PaymentMode"
+                          class="text-danger"></span>
+
+                </div>
+
+
+                <!-- REMARKS -->
+                <div class="col-12 mb-3">
+
+                    <label asp-for="Remarks"
+                           class="form-label"></label>
+
+                    <textarea asp-for="Remarks"
+                              rows="3"
+                              class="form-control"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <button type="submit"
+                    class="btn btn-success">
+
+                <i class="bi bi-check-circle"></i>
+                Save Payment
+
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+@section Scripts
+{
+    <script>
+
+        $(document).ready(function () {
+
+            $("#ResidentId").change(function () {
+
+                var residentId = $(this).val();
+
+                if (residentId !== "") {
+
+                    $.get(
+                        "/Payment/GetResidentRent?id=" + residentId,
+                        function (data) {
+
+                            $("#Amount").val(data);
+
+                        }
+                    );
+
+                }
+                else {
+
+                    $("#Amount").val("");
+
+                }
+
+            });
+
+        });
+
+    </script>
+}
+```

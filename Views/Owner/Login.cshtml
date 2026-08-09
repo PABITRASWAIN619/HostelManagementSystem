@@ -1,0 +1,151 @@
+﻿@model HostelManagementSystem.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Owner Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-body p-5">
+
+                    <h2 class="text-center fw-bold text-primary">
+                        HostelHub
+                    </h2>
+
+                    <h4 class="text-center text-muted mb-4">
+                        Owner Login
+                    </h4>
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Success"]
+                        </div>
+                    }
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <form asp-action="Login" method="post">
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold"></label>
+                            <input asp-for="Email"
+                                   class="form-control"
+                                   placeholder="Enter Email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-semibold"></label>
+
+                            <div class="input-group">
+
+                                <input asp-for="Password"
+                                       id="Password"
+                                       class="form-control"
+                                       placeholder="Enter Password" />
+
+                                <button class="btn btn-outline-secondary"
+                                        type="button"
+                                        onclick="togglePassword()">
+
+                                    <link rel="stylesheet"
+                                          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+                                </button>
+
+                            </div>
+
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <!-- Remember Me -->
+                        <div class="form-check mb-4">
+
+                            <input asp-for="RememberMe"
+                                   class="form-check-input" />
+
+                            <label asp-for="RememberMe"
+                                   class="form-check-label">
+                                Remember Me
+                            </label>
+
+                        </div>
+
+                        <!-- Login Button -->
+                        <div class="d-grid">
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg">
+
+                                Login
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <hr />
+
+                    <div class="text-center">
+
+                        Don't have an account?
+
+                        <a asp-controller="Owner"
+                           asp-action="Register"
+                           class="text-decoration-none fw-bold">
+
+                            Register
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+    function togglePassword()
+    {
+        var password = document.getElementById("Password");
+        var eye = document.getElementById("passwordEye");
+
+        if (password.type === "password")
+        {
+            password.type = "text";
+
+            eye.classList.remove("fa-eye");
+            eye.classList.add("fa-eye-slash");
+        }
+        else
+        {
+            password.type = "password";
+
+            eye.classList.remove("fa-eye-slash");
+            eye.classList.add("fa-eye");
+        }
+    }
+
+</script>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

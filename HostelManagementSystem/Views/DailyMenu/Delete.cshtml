@@ -1,0 +1,48 @@
+﻿@model HostelManagementSystem.Models.DailyMenu
+
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Delete Menu";
+}
+
+<h2>Delete Menu</h2>
+
+<div class="alert alert-danger">
+    Are you sure you want to delete today's menu?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Breakfast</th>
+        <td>@Model.Breakfast</td>
+    </tr>
+
+    <tr>
+        <th>Lunch</th>
+        <td>@Model.Lunch</td>
+    </tr>
+
+    <tr>
+        <th>Snacks</th>
+        <td>@Model.Snacks</td>
+    </tr>
+
+    <tr>
+        <th>Dinner</th>
+        <td>@Model.Dinner</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+
+    <input asp-for="Id" type="hidden" />
+
+    <button type="submit" class="btn btn-danger">
+        Delete
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

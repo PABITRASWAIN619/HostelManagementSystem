@@ -1,0 +1,73 @@
+﻿@model HostelManagementSystem.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Owner Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="card shadow-lg">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>Owner Details</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-3 text-center">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                         width="150"
+                         class="img-fluid rounded-circle border" />
+
+                </div>
+
+                <div class="col-md-9">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th>Name</th>
+                            <td>@Model.FullName</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>@Model.Email</td>
+                        </tr>
+
+                        <tr>
+                            <th>Phone</th>
+                            <td>@Model.PhoneNumber</td>
+                        </tr>
+
+                    </table>
+
+                    <a asp-action="Hostels"
+                       class="btn btn-success">
+
+                        View Hostels
+
+                    </a>
+
+                    <a asp-action="Owners"
+                       class="btn btn-secondary">
+
+                        Back
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

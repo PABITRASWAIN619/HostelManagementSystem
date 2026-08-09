@@ -1,0 +1,90 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.Room>
+
+@{
+    ViewData["Title"] = "Occupancy Report";
+}
+
+<div class="container-fluid mt-4">
+
+    <h2 class="mb-4">
+        <i class="bi bi-building-fill"></i>
+        Occupancy Report
+    </h2>
+
+    <table class="table table-bordered table-hover align-middle shadow">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>Floor</th>
+
+                <th>Room</th>
+
+                <th>Total Beds</th>
+
+                <th>Occupied</th>
+
+                <th>Available</th>
+
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var room in Model)
+            {
+
+                <tr>
+
+                    <td>@room.Floor</td>
+
+                    <td>@room.RoomNumber</td>
+
+                    <td>@room.TotalBeds</td>
+
+                    <td>
+
+                        <span class="badge bg-danger">
+                            @room.OccupiedBeds
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-success">
+                            @room.AvailableBeds
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        @if (room.AvailableBeds == 0)
+                        {
+                            <span class="badge bg-danger">
+                                FULL
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">
+                                AVAILABLE
+                            </span>
+                        }
+
+                    </td>
+
+                </tr>
+
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

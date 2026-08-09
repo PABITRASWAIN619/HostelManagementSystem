@@ -1,0 +1,93 @@
+﻿@model HostelManagementSystem.Models.Room
+
+@{
+    ViewData["Title"] = "Edit Room";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning">
+
+            <h3>Edit Room</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Edit">
+
+                <input type="hidden" asp-for="Id" />
+
+                <input type="hidden" asp-for="HostelId" />
+
+                <div class="mb-3">
+
+                    <label asp-for="RoomNumber"></label>
+
+                    <input asp-for="RoomNumber" class="form-control" />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Floor"></label>
+
+                    <input asp-for="Floor" class="form-control" />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="RoomType"></label>
+
+                    <select asp-for="RoomType" class="form-select">
+
+                        <option>Single</option>
+
+                        <option>Double</option>
+
+                        <option>Triple</option>
+
+                        <option>Dormitory</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="TotalBeds"></label>
+
+                    <input asp-for="TotalBeds" class="form-control" />
+
+                </div>
+
+                <div class="form-check mb-3">
+
+                    <input asp-for="IsActive" class="form-check-input" />
+
+                    <label asp-for="IsActive"></label>
+
+                </div>
+
+                <button class="btn btn-warning">
+
+                    Update Room
+
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

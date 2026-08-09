@@ -1,0 +1,179 @@
+﻿@model HostelManagementSystem.Models.Resident
+
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Resident Details";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>
+                <i class="bi bi-person-badge-fill"></i>
+                Resident Profile
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-4 text-center">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                         width="180"
+                         class="img-thumbnail rounded-circle mb-3" />
+
+                    <h4>@Model.FullName</h4>
+
+                </div>
+
+                <div class="col-md-8">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th>Phone</th>
+                            <td>@Model.PhoneNumber</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>@Model.Email</td>
+                        </tr>
+
+                        <tr>
+                            <th>Aadhaar</th>
+                            <td>@Model.AadhaarNumber</td>
+                        </tr>
+
+                        <tr>
+                            <th>Gender</th>
+                            <td>@Model.Gender</td>
+                        </tr>
+
+                        <tr>
+                            <th>Date of Birth</th>
+                            <td>@Model.DateOfBirth.ToString("dd-MMM-yyyy")</td>
+                        </tr>
+
+                        <tr>
+                            <th>Hostel</th>
+                            <td>@Model.Bed?.Room?.Hostel?.HostelName</td>
+                        </tr>
+
+                        <tr>
+                            <th>Room</th>
+                            <td>@Model.Bed?.Room?.RoomNumber</td>
+                        </tr>
+
+                        <tr>
+                            <th>Bed</th>
+                            <td>@Model.Bed?.BedNumber</td>
+                        </tr>
+
+                        <tr>
+                            <th>Monthly Rent</th>
+                            <td>₹@Model.MonthlyRent</td>
+                        </tr>
+
+                        <tr>
+                            <th>Security Deposit</th>
+                            <td>₹@Model.SecurityDeposit</td>
+                        </tr>
+
+                        <tr>
+                            <th>Next Payment</th>
+                            <td>@Model.NextPaymentDate.ToString("dd-MMM-yyyy")</td>
+                        </tr>
+
+                        <tr>
+
+                            <th>Payment Status</th>
+
+                            <td>
+
+                                @if (Model.RentPaid)
+                                {
+                                    <span class="badge bg-success">Paid</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                }
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Resident Status</th>
+
+                            <td>
+
+                                @if (Model.IsBlocked)
+                                {
+                                    <span class="badge bg-dark">Blocked</span>
+                                }
+                                else if (Model.IsActive)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Checked Out</span>
+                                }
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="d-flex gap-2">
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-primary">
+                    Edit
+                </a>
+
+                <a asp-controller="Payment"
+                   asp-action="Create"
+                   asp-route-residentId="@Model.Id"
+                   class="btn btn-success">
+                    Collect Payment
+                </a>
+
+                @if (Model.IsActive)
+                {
+                    <a asp-action="CheckOut"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-danger">
+                        Checkout
+                    </a>
+                }
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,248 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.Resident>
+
+@{
+    ViewData["Title"] = "Collect Money";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            <i class="bi bi-cash-coin text-success"></i>
+            Collect Money
+        </h2>
+
+        <p class="text-muted">
+            Manage resident rent payments
+        </p>
+    </div>
+
+
+    <div class="row g-4">
+
+        @foreach (var item in Model)
+        {
+            var days = (item.NextPaymentDate.Date - DateTime.Today).Days;
+
+            string badgeClass;
+            string badgeText;
+            string message;
+            string alertClass;
+
+
+            // =====================================
+            // PAYMENT STATUS
+            // =====================================
+
+            if (days > 5)
+            {
+                // More than 5 days remaining
+
+                badgeClass = "bg-success";
+                badgeText = "PAID";
+                message = "😊 Thank you for staying in our hostel.";
+                alertClass = "alert-success";
+            }
+            else if (days >= 0 && days <= 5)
+            {
+                // Payment due within 5 days
+
+                badgeClass = "bg-warning text-dark";
+                badgeText = "DUE SOON";
+
+                if (days == 0)
+                {
+                    message = "⚠ Your rent payment is due today.";
+                }
+                else if (days == 1)
+                {
+                    message = "⚠ Your rent payment is due tomorrow.";
+                }
+                else
+                {
+                    message = $"⚠ Your rent is due in {days} days.";
+                }
+
+                alertClass = "alert-warning";
+            }
+            else
+            {
+                // Payment date has passed
+
+                badgeClass = "bg-danger";
+                badgeText = "OVERDUE";
+
+                var overdueDays = Math.Abs(days);
+
+                message =
+                    $"❌ Rent payment is overdue by {overdueDays} day(s).";
+
+                alertClass = "alert-danger";
+            }
+
+
+            <!-- =====================================
+                 RESIDENT CARD
+            ===================================== -->
+
+            <div class="col-xl-4 col-lg-6 col-md-6">
+
+                <div class="card shadow border-0 h-100">
+
+                    <div class="card-body text-center p-4">
+
+
+                        <!-- PHOTO -->
+                        @if (!string.IsNullOrEmpty(item.PhotoPath))
+                        {
+                            <img src="@item.PhotoPath"
+                                 alt="@item.FullName"
+                                 class="rounded-circle border mb-3"
+                                 style="width:120px;height:120px;object-fit:cover;"
+                                 onerror="this.onerror=null;this.src='/images/user.png';" />
+                        }
+                        else
+                        {
+                            <img src="~/images/user.png"
+                                 alt="User"
+                                 class="rounded-circle border mb-3"
+                                 style="width:120px;height:120px;object-fit:cover;" />
+                        }
+
+
+                        <!-- NAME -->
+
+                        <h4 class="fw-bold">
+                            @item.FullName
+                        </h4>
+
+
+                        <hr />
+
+
+                        <!-- HOSTEL -->
+
+                        <p>
+                            <strong>
+                                <i class="bi bi-building"></i>
+                                Hostel:
+                            </strong>
+
+                            @item.Hostel?.HostelName
+                        </p>
+
+
+                        <!-- ROOM -->
+
+                        <p>
+                            <strong>
+                                <i class="bi bi-door-open"></i>
+                                Room:
+                            </strong>
+
+                            @item.Bed?.Room?.RoomNumber
+                        </p>
+
+
+                        <!-- BED -->
+
+                        <p>
+                            <strong>
+                                <i class="bi bi-grid-3x3-gap"></i>
+                                Bed:
+                            </strong>
+
+                            @item.Bed?.BedNumber
+                        </p>
+
+
+                        <!-- PHONE -->
+
+                        <p>
+                            <strong>
+                                <i class="bi bi-telephone"></i>
+                                Phone:
+                            </strong>
+
+                            @item.PhoneNumber
+                        </p>
+
+
+                        <!-- RENT -->
+
+                        <p>
+                            <strong>
+                                <i class="bi bi-currency-rupee"></i>
+                                Monthly Rent:
+                            </strong>
+
+                            ₹ @item.MonthlyRent
+                        </p>
+
+
+                        <!-- NEXT PAYMENT -->
+
+                        <p>
+                            <strong>
+                                <i class="bi bi-calendar-event"></i>
+                                Next Payment:
+                            </strong>
+
+                            @item.NextPaymentDate.ToString("dd-MM-yyyy")
+                        </p>
+
+
+                        <!-- STATUS -->
+
+                        <span class="badge @badgeClass p-2 fs-6">
+
+                            @badgeText
+
+                        </span>
+
+
+                        <!-- MESSAGE -->
+
+                        <div class="alert @alertClass mt-3">
+
+                            @message
+
+                        </div>
+
+
+                        <!-- PAYMENT BUTTON -->
+                        @if (days <= 5)
+                        {
+                            <a asp-controller="Payment"
+                               asp-action="Create"
+                               asp-route-id="@item.Id"
+                               class="btn btn-danger w-100">
+
+                                <i class="bi bi-cash-coin"></i>
+
+                                Collect Payment
+
+                            </a>
+                        }
+                        else
+                        {
+                            <button class="btn btn-success w-100" disabled>
+
+                                <i class="bi bi-check-circle"></i>
+
+                                No Payment Required
+
+                            </button>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

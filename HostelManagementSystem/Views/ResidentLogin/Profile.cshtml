@@ -1,0 +1,114 @@
+﻿@model HostelManagementSystem.Models.Resident
+
+@{
+    Layout = "~/Views/Shared/_ResidentLayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>My Profile</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Profile"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="text-center mb-4">
+
+                    @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                    {
+                        <img src="@Model.PhotoPath"
+                             width="180"
+                             height="180"
+                             class="rounded-circle border border-4" />
+                    }
+                    else
+                    {
+                        <img src="https://ui-avatars.com/api/?name=@Model.FullName"
+                             width="180"
+                             class="rounded-circle" />
+                    }
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Profile Photo</label>
+
+                    <input asp-for="PhotoFile"
+                           class="form-control"
+                           type="file" />
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label>Full Name</label>
+
+                        <input asp-for="FullName"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label>Phone</label>
+
+                        <input asp-for="PhoneNumber"
+                               class="form-control" />
+
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+
+                    <label>Email</label>
+
+                    <input asp-for="Email"
+                           class="form-control" />
+
+                </div>
+
+                <div class="mt-3">
+
+                    <label>Address</label>
+
+                    <textarea asp-for="Address"
+                              class="form-control"></textarea>
+
+                </div>
+
+                <div class="mt-3">
+
+                    <label>Aadhaar</label>
+
+                    <input asp-for="AadhaarNumber"
+                           class="form-control" />
+
+                </div>
+
+                <br />
+
+                <button class="btn btn-success btn-lg">
+
+                    Update Profile
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

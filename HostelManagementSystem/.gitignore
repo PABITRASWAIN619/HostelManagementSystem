@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+
+# Logs
+*.log
+
+# ASP.NET
+wwwroot/lib/
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/

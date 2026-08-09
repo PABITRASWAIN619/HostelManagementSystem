@@ -1,0 +1,180 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.Resident>
+
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Resident Management";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+            <i class="bi bi-people-fill text-primary"></i>
+            Resident Management
+        </h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-person-plus-fill"></i>
+            Check In Resident
+        </a>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No Residents Found.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover table-bordered align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Room</th>
+                                <th>Bed</th>
+                                <th>Monthly Rent</th>
+                                <th>Next Due</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th width="330">Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var resident in Model)
+                            {
+
+                                <tr>
+
+                                    <td>
+                                        <strong>@resident.FullName</strong>
+                                    </td>
+
+                                    <td>@resident.PhoneNumber</td>
+
+                                    <td>@resident.Bed?.Room?.RoomNumber</td>
+
+                                    <td>@resident.Bed?.BedNumber</td>
+
+                                    <td>
+                                        ₹@resident.MonthlyRent
+                                    </td>
+
+                                    <td>
+                                        @resident.NextPaymentDate.ToString("dd-MMM-yyyy")
+                                    </td>
+
+                                    <td>
+
+                                        @if (resident.RentPaid)
+                                        {
+                                            <span class="badge bg-success">
+                                                Paid
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        @if (resident.IsBlocked)
+                                        {
+                                            <span class="badge bg-dark">
+                                                Blocked
+                                            </span>
+                                        }
+                                        else if (resident.IsActive)
+                                        {
+                                            <span class="badge bg-success">
+                                                Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+                                                Checked Out
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@resident.Id"
+                                           class="btn btn-info btn-sm">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@resident.Id"
+                                           class="btn btn-primary btn-sm">
+                                            <i class="bi bi-pencil-fill"></i>
+                                        </a>
+
+                                        <a asp-controller="Payment"
+                                           asp-action="Create"
+                                           asp-route-residentId="@resident.Id"
+                                           class="btn btn-success btn-sm">
+                                            <i class="bi bi-cash"></i>
+                                        </a>
+
+                                        @if (resident.IsActive)
+                                        {
+                                            <a asp-action="CheckOut"
+                                               asp-route-id="@resident.Id"
+                                               class="btn btn-danger btn-sm"
+                                               onclick="return confirm('Checkout this resident?');">
+                                                <i class="bi bi-box-arrow-right"></i>
+                                            </a>
+                                        }
+
+                                    </td>
+
+                                </tr>
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    }
+
+</div>

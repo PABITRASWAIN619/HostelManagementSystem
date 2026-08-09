@@ -1,0 +1,257 @@
+﻿@model HostelManagementSystem.ViewModels.DashboardReportVM
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Statistics -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-3">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body text-center">
+                    <h6>Total Rooms</h6>
+                    <h2>@Model.TotalRooms</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body text-center">
+                    <h6>Total Beds</h6>
+                    <h2>@Model.TotalBeds</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card bg-danger text-white shadow">
+                <div class="card-body text-center">
+                    <h6>Occupied Beds</h6>
+                    <h2>@Model.OccupiedBeds</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card bg-warning shadow">
+                <div class="card-body text-center">
+                    <h6>Available Beds</h6>
+                    <h2>@Model.AvailableBeds</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-4 mt-2">
+
+        <div class="col-lg-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h6>Active Residents</h6>
+                    <h2>@Model.ActiveResidents</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h6>Blocked Residents</h6>
+                    <h2 class="text-danger">@Model.BlockedResidents</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h6>Pending Payments</h6>
+                    <h2 class="text-warning">@Model.PendingPayments</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h6>Total Collection</h6>
+                    <h2>₹@Model.TotalPayments</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Residents -->
+
+    <div class="card shadow mt-5">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+                Recent Residents
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Name</th>
+
+                        <th>Room</th>
+
+                        <th>Bed</th>
+
+                        <th>Due Date</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (Model.RecentResidents.Any())
+                    {
+                        @foreach (var item in Model.RecentResidents)
+                        {
+                            <tr>
+
+                                <td>@item.FullName</td>
+
+                                <td>@item.Bed?.Room?.RoomNumber</td>
+
+                                <td>@item.Bed?.BedNumber</td>
+
+                                <td>@item.NextPaymentDate.ToString("dd-MMM-yyyy")</td>
+
+                                <td>
+
+                                    @if (item.IsBlocked)
+                                    {
+                                        <span class="badge bg-danger">
+                                            Blocked
+                                        </span>
+                                    }
+                                    else if (item.IsActive)
+                                    {
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            Checked Out
+                                        </span>
+                                    }
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="5" class="text-center">
+
+                                No Residents Found
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="card shadow mt-4">
+
+        <div class="card-header bg-success text-white">
+
+            <h5>Quick Actions</h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-3 mb-2">
+
+                    <a asp-controller="Resident"
+                       asp-action="Create"
+                       class="btn btn-success w-100">
+
+                        Check In
+
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-2">
+
+                    <a asp-controller="Payment"
+                       asp-action="Create"
+                       class="btn btn-warning w-100">
+
+                        Collect Payment
+
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-2">
+
+                    <a asp-controller="Room"
+                       asp-action="Create"
+                       class="btn btn-primary w-100">
+
+                        Add Room
+
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-2">
+
+                    <a asp-controller="Resident"
+                       asp-action="Index"
+                       class="btn btn-dark w-100">
+
+                        Manage Residents
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

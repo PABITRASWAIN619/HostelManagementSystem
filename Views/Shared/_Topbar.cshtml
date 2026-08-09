@@ -1,0 +1,52 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using HostelManagementSystem.Models
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    var user = await UserManager.GetUserAsync(User);
+}
+
+<nav class="topbar">
+
+    <button id="menu-btn" class="btn btn-light d-lg-none">
+        <i class="bi bi-list fs-3"></i>
+    </button>
+
+    <h3 class="mb-0 fw-bold">
+        Dashboard
+    </h3>
+
+    <div class="ms-auto d-flex align-items-center">
+
+        <button class="btn position-relative me-3">
+
+            <i class="bi bi-bell-fill fs-4"></i>
+
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                3
+            </span>
+
+        </button>
+
+        <div class="me-3 fw-bold">
+            <i class="bi bi-person-circle"></i>
+            @(user?.FullName ?? "Owner")
+        </div>
+
+        <form asp-controller="Owner"
+              asp-action="Logout"
+              method="post">
+
+            <button class="btn btn-danger">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                Logout
+
+            </button>
+
+        </form>
+
+    </div>
+
+</nav>

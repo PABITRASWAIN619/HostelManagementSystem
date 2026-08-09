@@ -1,0 +1,168 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.Room>
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Room Management";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="row mb-3">
+
+        <div class="col-md-6">
+            <h2>
+                <i class="bi bi-door-open-fill text-primary"></i>
+                Room Management
+            </h2>
+        </div>
+
+        <div class="col-md-6 text-end">
+
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i>
+                Add New Room
+            </a>
+
+        </div>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+
+            <strong>Success!</strong> @TempData["Success"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+
+            <h5>No Rooms Found</h5>
+
+            <p>
+                Click <strong>Add New Room</strong> to create your first room.
+            </p>
+
+        </div>
+    }
+    else
+    {
+
+        <div class="card shadow">
+
+            <div class="card-header bg-dark text-white">
+
+                <h5 class="mb-0">
+                    Room List
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-primary">
+
+                        <tr>
+
+                            <th>Room No</th>
+
+                            <th>Floor</th>
+
+                            <th>Room Type</th>
+
+                            <th>Total Beds</th>
+
+                            <th>Status</th>
+
+                            <th width="180">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var room in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    <strong>@room.RoomNumber</strong>
+                                </td>
+
+                                <td>
+                                    @room.Floor
+                                </td>
+
+                                <td>
+                                    @room.RoomType
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-info fs-6">
+                                        @room.TotalBeds
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    @if (room.IsActive)
+                                    {
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            Inactive
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <td>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@room.Id"
+                                       class="btn btn-warning btn-sm">
+
+                                        <i class="bi bi-pencil-square"></i>
+                                        Edit
+
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@room.Id"
+                                       class="btn btn-danger btn-sm">
+
+                                        <i class="bi bi-trash"></i>
+                                        Delete
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    }
+
+</div>

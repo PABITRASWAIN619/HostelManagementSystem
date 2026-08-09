@@ -1,0 +1,390 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>@ViewData["Title"] - HostelHub</title>
+
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet" />
+
+
+    <!-- Font Awesome -->
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          rel="stylesheet" />
+
+
+    <!-- Admin CSS -->
+
+    <link href="~/css/admin.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+
+</head>
+
+
+<body>
+
+    <div class="wrapper">
+
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar"
+               id="sidebar">
+
+
+            <!-- LOGO -->
+
+            <div class="logo">
+
+                <h3>
+                    🏨 HostelHub
+                </h3>
+
+            </div>
+
+
+            <!-- MENU -->
+
+            <ul class="list-unstyled mt-4">
+
+
+                <!-- DASHBOARD -->
+
+                <li>
+
+                    <a asp-controller="Admin"
+                       asp-action="Dashboard">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <span>
+                            Dashboard
+                        </span>
+
+                    </a>
+
+                </li>
+
+
+                <!-- OWNERS -->
+
+                <li>
+
+                    <a asp-controller="Admin"
+                       asp-action="Owners">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <span>
+                            Owners
+                        </span>
+
+                    </a>
+
+                </li>
+
+
+                <!-- OWNER REQUESTS -->
+
+                <li>
+
+                    <a asp-controller="Admin"
+                       asp-action="OwnerRequests">
+
+                        <i class="fa-solid fa-user-clock"></i>
+
+                        <span>
+                            Owner Requests
+                        </span>
+
+                    </a>
+
+                </li>
+
+
+                <!-- HOSTELS -->
+
+                <li>
+
+                    <a asp-controller="Admin"
+                       asp-action="Hostels">
+
+                        <i class="fa-solid fa-building"></i>
+
+                        <span>
+                            Hostels
+                        </span>
+
+                    </a>
+
+                </li>
+
+
+                <!-- PROFILE -->
+
+                <li>
+
+                    <a asp-controller="Admin"
+                       asp-action="Profile">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <span>
+                            My Profile
+                        </span>
+
+                    </a>
+
+                </li>
+
+
+                <!-- SETTINGS -->
+
+                <li>
+
+                    <a asp-controller="Admin"
+                       asp-action="Settings">
+
+                        <i class="fa-solid fa-gear"></i>
+
+                        <span>
+                            Settings
+                        </span>
+
+                    </a>
+
+                </li>
+
+
+                <!-- =====================================
+                     LOGOUT
+                     IMPORTANT: POST REQUEST
+                ====================================== -->
+
+                <li class="mt-5">
+
+                    <form asp-controller="Admin"
+                          asp-action="Logout"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+
+                        <button type="submit"
+                                class="btn btn-link text-danger text-decoration-none w-100 text-start">
+
+                            <i class="fa-solid fa-right-from-bracket"></i>
+
+                            <span>
+                                Logout
+                            </span>
+
+                        </button>
+
+                    </form>
+
+                </li>
+
+
+            </ul>
+
+        </aside>
+
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <div class="main">
+
+
+            <!-- =====================================
+                 TOP NAVBAR
+            ====================================== -->
+
+            <header class="topbar d-flex justify-content-between align-items-center">
+
+
+                <!-- LEFT SIDE -->
+
+                <div>
+
+                    <button class="btn btn-light menu-btn"
+                            type="button"
+                            onclick="toggleSidebar()">
+
+                        <i class="fa fa-bars"></i>
+
+                    </button>
+
+
+                    <span class="fs-3 fw-bold ms-3">
+
+                        @ViewData["Title"]
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     USER DROPDOWN
+                ====================================== -->
+
+                <div class="dropdown">
+
+
+                    <!-- USER BUTTON -->
+
+                    <button class="btn btn-light dropdown-toggle"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+
+                        <i class="fa-solid fa-user-circle fa-lg"></i>
+
+                        @User.Identity?.Name
+
+                    </button>
+
+
+
+                    <!-- DROPDOWN MENU -->
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow">
+
+
+                        <!-- PROFILE -->
+
+                        <li>
+
+                            <a class="dropdown-item"
+                               asp-controller="Admin"
+                               asp-action="Profile">
+
+                                <i class="fa fa-user me-2"></i>
+
+                                My Profile
+
+                            </a>
+
+                        </li>
+
+
+                        <!-- SETTINGS -->
+
+                        <li>
+
+                            <a class="dropdown-item"
+                               asp-controller="Admin"
+                               asp-action="Settings">
+
+                                <i class="fa fa-gear me-2"></i>
+
+                                Settings
+
+                            </a>
+
+                        </li>
+
+
+                        <!-- DIVIDER -->
+
+                        <li>
+
+                            <hr class="dropdown-divider" />
+
+                        </li>
+
+
+                        <!-- DROPDOWN LOGOUT -->
+
+                        <li>
+
+                            <form asp-controller="Admin"
+                                  asp-action="Logout"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+
+                                <button type="submit"
+                                        class="dropdown-item text-danger">
+
+                                    <i class="fa fa-right-from-bracket me-2"></i>
+
+                                    Logout
+
+                                </button>
+
+                            </form>
+
+                        </li>
+
+
+                    </ul>
+
+                </div>
+
+
+            </header>
+
+
+
+            <!-- =====================================
+                 PAGE CONTENT
+            ====================================== -->
+
+            <div class="content">
+
+                @RenderBody()
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         BOOTSTRAP JS
+    ====================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- ADMIN JS -->
+
+    <script src="~/js/admin.js"></script>
+
+
+    <!-- PAGE SCRIPTS -->
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+</body>
+
+</html>

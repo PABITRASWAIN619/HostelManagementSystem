@@ -1,0 +1,136 @@
+﻿@model HostelManagementSystem.Models.OwnerRequest
+
+@{
+    ViewData["Title"] = "Request Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>Owner Registration Details</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th width="30%">Owner Name</th>
+                    <td>@Model.OwnerName</td>
+                </tr>
+
+                <tr>
+                    <th>Hostel Name</th>
+                    <td>@Model.HostelName</td>
+                </tr>
+
+                <tr>
+                    <th>Hostel Type</th>
+                    <td>@Model.HostelType</td>
+                </tr>
+
+                <tr>
+                    <th>Email</th>
+                    <td>@Model.Email</td>
+                </tr>
+
+                <tr>
+                    <th>Phone Number</th>
+                    <td>@Model.PhoneNumber</td>
+                </tr>
+
+                <tr>
+                    <th>Address</th>
+                    <td>@Model.Address</td>
+                </tr>
+
+                <tr>
+                    <th>City</th>
+                    <td>@Model.City</td>
+                </tr>
+
+                <tr>
+                    <th>State</th>
+                    <td>@Model.State</td>
+                </tr>
+
+                <tr>
+                    <th>Pin Code</th>
+                    <td>@Model.PinCode</td>
+                </tr>
+
+                <tr>
+                    <th>Message</th>
+                    <td>@Model.Message</td>
+                </tr>
+
+                <tr>
+                    <th>Request Date</th>
+                    <td>@Model.RequestDate.ToString("dd MMM yyyy hh:mm tt")</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>
+                        @if (Model.IsApproved)
+                        {
+                            <span class="badge bg-success">Approved</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                    </td>
+                </tr>
+
+            </table>
+
+            <div class="mt-4">
+
+                @if (!Model.IsApproved)
+                {
+                    <a asp-action="ApproveOwner"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-success">
+
+                        Approve Owner
+
+                    </a>
+
+                    <form asp-action="RejectOwner"
+                          asp-route-id="@Model.Id"
+                          method="post"
+                          class="d-inline">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="btn btn-danger"
+                                onclick="return confirm('Reject this request?')">
+
+                            Reject
+
+                        </button>
+
+                    </form>
+                }
+
+                <a asp-action="OwnerRequests"
+                   class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

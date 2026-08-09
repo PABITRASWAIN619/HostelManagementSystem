@@ -1,0 +1,137 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.SupportMessage>
+
+@{
+    ViewData["Title"] = "Support Requests";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="card shadow-lg border-0">
+
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+
+        <h4 class="mb-0">
+            <i class="bi bi-headset"></i>
+            Resident Support Requests
+        </h4>
+
+        <span class="badge bg-warning text-dark">
+            Total : @Model.Count()
+        </span>
+
+    </div>
+
+    <div class="card-body">
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info text-center">
+                No Support Requests Found.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Room</th>
+                            <th>Phone</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th width="120">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>
+
+                                    @if (!string.IsNullOrEmpty(item.Resident?.PhotoPath))
+                                    {
+                                        <img src="@item.Resident.PhotoPath"
+                                             width="55"
+                                             height="55"
+                                             class="rounded-circle border" />
+                                    }
+                                    else
+                                    {
+                                        <img src="~/images/user.png"
+                                             width="55"
+                                             height="55"
+                                             class="rounded-circle border" />
+                                    }
+
+                                </td>
+
+                                <td>@item.Resident?.FullName</td>
+
+                                <td>
+                                    Room : @item.Resident?.Bed?.Room?.RoomNumber
+                                    <br />
+                                    Bed : @item.Resident?.Bed?.BedNumber
+                                </td>
+
+                                <td>@item.Resident?.PhoneNumber</td>
+
+                                <td>@item.Subject</td>
+
+                                <td>
+                                    @item.SentDate.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>
+
+                                    @if (item.IsRead)
+                                    {
+                                        <span class="badge bg-success">
+                                            Read
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            New
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <td>
+
+                                    <a asp-action="SupportDetails"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-primary btn-sm">
+
+                                        <i class="bi bi-eye"></i>
+                                        View
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+</div>

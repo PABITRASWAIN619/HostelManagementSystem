@@ -1,0 +1,180 @@
+﻿@model HostelManagementSystem.Models.SupportMessage
+
+@{
+    ViewData["Title"] = "Support Details";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+
+            <h4 class="mb-0">
+                <i class="bi bi-chat-left-text"></i>
+                Support Request Details
+            </h4>
+
+            @if (Model.IsRead)
+            {
+                <span class="badge bg-success">Read</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">New</span>
+            }
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-3 text-center">
+
+                    @if (!string.IsNullOrEmpty(Model.Resident?.PhotoPath))
+                    {
+                        <img src="@Model.Resident.PhotoPath"
+                             class="img-fluid rounded-circle border shadow"
+                             style="width:160px;height:160px;object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <img src="~/images/user.png"
+                             class="img-fluid rounded-circle border shadow"
+                             style="width:160px;height:160px;object-fit:cover;" />
+                    }
+
+                </div>
+
+                <div class="col-md-9">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th width="180">Resident Name</th>
+                            <td>@Model.Resident?.FullName</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>@Model.Resident?.Email</td>
+                        </tr>
+
+                        <tr>
+                            <th>Phone</th>
+                            <td>@Model.Resident?.PhoneNumber</td>
+                        </tr>
+
+                        <tr>
+                            <th>Room</th>
+                            <td>@Model.Resident?.Bed?.Room?.RoomNumber</td>
+                        </tr>
+
+                        <tr>
+                            <th>Bed</th>
+                            <td>@Model.Resident?.Bed?.BedNumber</td>
+                        </tr>
+
+                        <tr>
+                            <th>Subject</th>
+                            <td>@Model.Subject</td>
+                        </tr>
+
+                        <tr>
+                            <th>Date</th>
+                            <td>@Model.SentDate.ToString("dd MMM yyyy hh:mm tt")</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <h5 class="text-primary">
+                <i class="bi bi-envelope"></i>
+                Resident Message
+            </h5>
+
+            <div class="alert alert-light border">
+                @Model.Message
+            </div>
+
+            <hr />
+
+            <h5 class="text-success">
+                <i class="bi bi-reply-fill"></i>
+                Reply to Resident
+            </h5>
+
+            <form asp-controller="Owner"
+                  asp-action="Reply"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.Id" />
+
+                <div class="mb-3">
+
+                    <textarea name="reply"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Write your reply..."
+                              required>@Model.Reply</textarea>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    <i class="bi bi-send-fill"></i>
+                    Send Reply
+
+                </button>
+
+                <a asp-controller="Owner"
+                   asp-action="SupportMessages"
+                   class="btn btn-secondary">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Back
+
+                </a>
+
+            </form>
+
+            @if (!string.IsNullOrEmpty(Model.Reply))
+            {
+                <hr />
+
+                <h5 class="text-info">
+                    Previous Reply
+                </h5>
+
+                <div class="alert alert-success">
+                    @Model.Reply
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

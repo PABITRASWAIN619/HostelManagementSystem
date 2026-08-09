@@ -1,0 +1,118 @@
+﻿@model HostelManagementSystem.ViewModels.DashboardReportVM
+
+@{
+    ViewData["Title"] = "Reports Dashboard";
+}
+
+<div class="container-fluid mt-4">
+
+    <h2 class="mb-4">
+        <i class="bi bi-bar-chart-fill text-primary"></i>
+        Reports Dashboard
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="card shadow border-primary">
+                <div class="card-body text-center">
+                    <h5>Total Rooms</h5>
+                    <h2>@Model.TotalRooms</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-success">
+                <div class="card-body text-center">
+                    <h5>Total Beds</h5>
+                    <h2>@Model.TotalBeds</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-danger">
+                <div class="card-body text-center">
+                    <h5>Occupied Beds</h5>
+                    <h2>@Model.OccupiedBeds</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-info">
+                <div class="card-body text-center">
+                    <h5>Available Beds</h5>
+                    <h2>@Model.AvailableBeds</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-warning">
+                <div class="card-body text-center">
+                    <h5>Active Residents</h5>
+                    <h2>@Model.ActiveResidents</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-secondary">
+                <div class="card-body text-center">
+                    <h5>Checked Out</h5>
+                    <h2>@Model.CheckedOutResidents</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-success">
+                <div class="card-body text-center">
+                    <h5>Today's Collection</h5>
+                    <h2>₹@Model.TodayCollection</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow border-dark">
+                <div class="card-body text-center">
+                    <h5>This Month</h5>
+                    <h2>₹@Model.ThisMonthCollection</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow mt-5">
+
+        <div class="card-header bg-dark text-white">
+            Total Income
+        </div>
+
+        <div class="card-body">
+
+            <h2 class="text-success">
+                ₹@Model.TotalPayments
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="mt-4">
+
+    <a asp-action="Occupancy"
+       class="btn btn-primary">
+
+        <i class="bi bi-building"></i>
+
+        View Occupancy Report
+
+    </a>
+
+</div>

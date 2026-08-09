@@ -1,0 +1,127 @@
+﻿@model HostelManagementSystem.Models.Room
+
+@{
+    ViewData["Title"] = "Room Details";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>
+                Room @Model.RoomNumber
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row mb-4">
+
+                <div class="col-md-3">
+
+                    <strong>Floor</strong>
+
+                    <br />
+
+                    @Model.Floor
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <strong>Room Type</strong>
+
+                    <br />
+
+                    @Model.RoomType
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <strong>Total Beds</strong>
+
+                    <br />
+
+                    @Model.TotalBeds
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <strong>Available Beds</strong>
+
+                    <br />
+
+                    @Model.AvailableBeds
+
+                </div>
+
+            </div>
+
+            <table class="table table-bordered">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Bed</th>
+
+                        <th>Status</th>
+
+                        <th>Resident</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var bed in Model.Beds.OrderBy(b => b.BedNumber))
+                    {
+                        <tr>
+
+                            <td>@bed.BedNumber</td>
+
+                            <td>
+
+                                @if (bed.IsOccupied)
+                                {
+                                    <span class="badge bg-danger">
+                                        Occupied
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">
+                                        Available
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                @(bed.Resident?.FullName ?? "Empty")
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

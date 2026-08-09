@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Super Admin Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row g-4">
+
+    <!-- Owner Requests -->
+    <div class="col-xl-4 col-md-6">
+        <a asp-action="OwnerRequests" class="text-decoration-none">
+            <div class="card-box bg-warning text-white shadow">
+                <h5><i class="fa-solid fa-user-clock"></i> Owner Requests</h5>
+                <h2>@ViewBag.PendingRequests</h2>
+                <small>Pending Approval</small>
+            </div>
+        </a>
+    </div>
+
+    <!-- Total Owners -->
+    <div class="col-xl-4 col-md-6">
+        <a asp-action="Owners" class="text-decoration-none">
+            <div class="card-box bg-primary text-white shadow">
+                <h5><i class="fa-solid fa-users"></i> Total Owners</h5>
+                <h2>@ViewBag.TotalOwners</h2>
+                <small>Approved Owners</small>
+            </div>
+        </a>
+    </div>
+
+    <!-- Total Hostels -->
+    <div class="col-xl-4 col-md-6">
+        <a asp-action="Hostels" class="text-decoration-none">
+            <div class="card-box bg-success text-white shadow">
+                <h5><i class="fa-solid fa-building"></i> Total Hostels</h5>
+                <h2>@ViewBag.TotalHostels</h2>
+                <small>Registered Hostels</small>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+<hr class="my-5" />
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-dark text-white">
+
+        <h4 class="mb-0">
+            <i class="fa-solid fa-building"></i>
+            Hostel Management
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <p class="mb-4">
+            Click below to manage all hostels, rooms, beds, residents, and payments.
+        </p>
+
+        <a asp-action="Hostels" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-building"></i>
+            Open Hostel Management
+        </a>
+
+    </div>
+
+</div>

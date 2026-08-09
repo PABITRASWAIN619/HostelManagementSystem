@@ -1,0 +1,57 @@
+﻿@model HostelManagementSystem.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Edit Owner";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="topbar">
+    <h2>Edit Owner</h2>
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <form asp-action="EditOwner" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+
+                <label>Full Name</label>
+
+                <input asp-for="FullName"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Email</label>
+
+                <input asp-for="Email"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Phone</label>
+
+                <input asp-for="PhoneNumber"
+                       class="form-control" />
+
+            </div>
+
+            <button class="btn btn-success">
+
+                Update Owner
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

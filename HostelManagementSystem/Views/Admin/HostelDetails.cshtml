@@ -1,0 +1,50 @@
+﻿@model HostelManagementSystem.Models.Hostel
+
+@{
+    ViewData["Title"] = "Hostel Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>@Model.HostelName</h2>
+
+<hr />
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body">
+
+                <h5>City</h5>
+                <p>@Model.City</p>
+
+                <h5>Owner</h5>
+                <p>@Model.OwnerName</p>
+
+                <h5>Total Rooms</h5>
+                <p>@Model.Rooms.Count</p>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+
+        <a asp-action="Rooms"
+           class="btn btn-success">
+            View Rooms
+        </a>
+
+        <a asp-action="Residents"
+           class="btn btn-info">
+            View Residents
+        </a>
+
+        <a asp-action="Payments"
+           class="btn btn-warning">
+            View Payments
+        </a>
+
+    </div>
+
+</div>

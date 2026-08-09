@@ -1,0 +1,38 @@
+﻿@model HostelManagementSystem.Models.Resident
+
+@{
+    ViewData["Title"] = "Contact Warden";
+    Layout = "~/Views/Shared/_ResidentLayout.cshtml";
+}
+
+<div class="card shadow">
+    <div class="card-header bg-dark text-white">
+        <h3><i class="bi bi-person-lines-fill"></i> Contact Warden</h3>
+    </div>
+
+    <div class="card-body">
+
+        <h4>@Model.Hostel?.OwnerName</h4>
+
+        <p>
+            <i class="bi bi-telephone-fill"></i>
+            @Model.Hostel?.PhoneNumber
+        </p>
+
+        <p>
+            <i class="bi bi-envelope-fill"></i>
+            @Model.Hostel?.Email
+        </p>
+
+        <p>
+            <i class="bi bi-building"></i>
+            @Model.Hostel?.HostelName
+        </p>
+
+        <p>
+            <i class="bi bi-geo-alt-fill"></i>
+            @Model.Hostel?.Address
+        </p>
+
+    </div>
+</div>
