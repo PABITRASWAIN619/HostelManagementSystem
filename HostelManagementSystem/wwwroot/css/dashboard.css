@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿/* =========================================================
    HOSTELHUB - DASHBOARD CSS
    ========================================================= */
@@ -6,6 +7,11 @@
 /* =========================================================
    GENERAL
 ========================================================= */
+=======
+﻿/* ===========================
+   GENERAL
+=========================== */
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
 * {
     margin: 0;
@@ -13,6 +19,7 @@
     box-sizing: border-box;
 }
 
+<<<<<<< HEAD
 html {
     position: relative;
     min-height: 100%;
@@ -34,18 +41,37 @@ body {
     display: flex;
     width: 100%;
     min-height: 100vh;
+=======
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #f4f6f9;
+    overflow-x: hidden;
+}
+
+/* ===========================
+   LAYOUT
+=========================== */
+
+.wrapper {
+    display: flex;
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 }
 
 .main {
     margin-left: 260px;
     width: calc(100% - 260px);
     min-height: 100vh;
+<<<<<<< HEAD
     background: #f4f6f9;
     transition: all 0.3s ease;
+=======
+    transition: .3s;
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 }
 
 .content {
     padding: 25px;
+<<<<<<< HEAD
     min-height: calc(100vh - 70px);
 }
 
@@ -53,6 +79,13 @@ body {
 /* =========================================================
    SIDEBAR
 ========================================================= */
+=======
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
 .sidebar {
     width: 260px;
@@ -63,6 +96,7 @@ body {
     background: #212529;
     color: white;
     overflow-y: auto;
+<<<<<<< HEAD
     overflow-x: hidden;
     transition: all 0.3s ease;
     z-index: 1000;
@@ -161,6 +195,53 @@ body {
 /* =========================================================
    TOPBAR
 ========================================================= */
+=======
+    transition: .3s;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    text-align: center;
+    padding: 25px;
+    border-bottom: 1px solid #444;
+}
+
+.logo-text {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.sidebar .nav {
+    padding: 15px;
+}
+
+.sidebar .nav-link {
+    color: white;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    transition: .3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+}
+
+    .sidebar .nav-link:hover {
+        background: #0d6efd;
+        color: white;
+    }
+
+    .sidebar .nav-link i {
+        font-size: 20px;
+    }
+
+/* ===========================
+   TOPBAR
+=========================== */
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
 .topbar {
     background: white;
@@ -168,15 +249,20 @@ body {
     padding: 0 25px;
     display: flex;
     align-items: center;
+<<<<<<< HEAD
     justify-content: space-between;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
     position: sticky;
     top: 0;
     z-index: 900;
+=======
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 }
 
     .topbar h3 {
         margin: 0;
+<<<<<<< HEAD
         font-size: 23px;
         font-weight: 600;
         color: #212529;
@@ -252,16 +338,29 @@ body {
 /* =========================================================
    OLD CARD CLASS SUPPORT
 ========================================================= */
+=======
+    }
+
+/* ===========================
+   CARDS
+=========================== */
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
 .card-dashboard {
     border: none;
     border-radius: 18px;
+<<<<<<< HEAD
     transition: all 0.3s ease;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+=======
+    transition: .3s;
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 }
 
     .card-dashboard:hover {
         transform: translateY(-6px);
+<<<<<<< HEAD
         box-shadow: 0 15px 30px rgba(0, 0, 0, 0.18);
     }
 
@@ -270,10 +369,16 @@ body {
    STAT ICON
 ========================================================= */
 
+=======
+        box-shadow: 0 15px 30px rgba(0,0,0,.18);
+    }
+
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 .stat-icon {
     font-size: 45px;
 }
 
+<<<<<<< HEAD
 
 /* =========================================================
    CLICKABLE CARD
@@ -389,6 +494,13 @@ body {
 ========================================================= */
 
 @media (max-width: 991px) {
+=======
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:991px) {
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
     .sidebar {
         left: -260px;
@@ -402,6 +514,7 @@ body {
         margin-left: 0;
         width: 100%;
     }
+<<<<<<< HEAD
 
     .topbar {
         padding: 0 15px;
@@ -498,4 +611,6 @@ body {
 
 .content {
     animation: fadeIn 0.4s ease;
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 }

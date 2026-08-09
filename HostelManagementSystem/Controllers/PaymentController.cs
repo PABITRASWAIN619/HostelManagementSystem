@@ -1,12 +1,18 @@
 ﻿using HostelManagementSystem.Data;
 using HostelManagementSystem.Models;
+<<<<<<< HEAD
 using HostelManagementSystem.Services;
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 using Microsoft.EntityFrameworkCore;
 
 namespace HostelManagementSystem.Controllers
@@ -16,6 +22,7 @@ namespace HostelManagementSystem.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
+<<<<<<< HEAD
         private readonly EmailService _emailService;
 
         // =========================================================
@@ -38,10 +45,24 @@ namespace HostelManagementSystem.Controllers
         // =========================================================
 
         [Authorize(Roles = "Owner")]
+=======
+
+        public PaymentController(
+            ApplicationDbContext context,
+            UserManager<ApplicationUser> userManager)
+        {
+            _context = context;
+            _userManager = userManager;
+        }
+
+        // ================= PAYMENT LIST =================
+
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         public IActionResult Index()
         {
             var ownerId = _userManager.GetUserId(User);
 
+<<<<<<< HEAD
             if (string.IsNullOrEmpty(ownerId))
             {
                 return Unauthorized();
@@ -58,12 +79,21 @@ namespace HostelManagementSystem.Controllers
                     p.Resident.Bed.Room != null &&
                     p.Resident.Bed.Room.Hostel != null &&
                     p.Resident.Bed.Room.Hostel.OwnerId == ownerId)
+=======
+            var payments = _context.Payments
+                .Include(p => p.Resident)
+                    .ThenInclude(r => r.Bed)
+                        .ThenInclude(b => b.Room)
+                            .ThenInclude(r => r.Hostel)
+                .Where(p => p.Resident.Bed.Room.Hostel.OwnerId == ownerId)
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                 .OrderByDescending(p => p.PaymentDate)
                 .ToList();
 
             return View(payments);
         }
 
+<<<<<<< HEAD
 
         // =========================================================
         // CREATE PAYMENT - GET
@@ -71,11 +101,20 @@ namespace HostelManagementSystem.Controllers
 
         [HttpGet]
         [Authorize(Roles = "Owner")]
+=======
+        // ================= CREATE GET =================
+
+        [HttpGet]
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         public IActionResult Create()
         {
             LoadResidents();
 
+<<<<<<< HEAD
             var payment = new Payment
+=======
+            Payment payment = new Payment
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             {
                 PaymentDate = DateTime.Today,
                 PaymentMode = "Cash",
@@ -85,6 +124,7 @@ namespace HostelManagementSystem.Controllers
             return View(payment);
         }
 
+<<<<<<< HEAD
 
         // =========================================================
         // CREATE PAYMENT - POST
@@ -93,15 +133,24 @@ namespace HostelManagementSystem.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Owner")]
+=======
+        // ================= CREATE POST =================
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         public IActionResult Create(Payment payment)
         {
             var ownerId = _userManager.GetUserId(User);
 
+<<<<<<< HEAD
             if (string.IsNullOrEmpty(ownerId))
             {
                 return Unauthorized();
             }
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             if (!ModelState.IsValid)
             {
                 LoadResidents();
@@ -110,6 +159,7 @@ namespace HostelManagementSystem.Controllers
 
             var resident = _context.Residents
                 .Include(r => r.Bed)
+<<<<<<< HEAD
                     .ThenInclude(b => b!.Room)
                         .ThenInclude(r => r!.Hostel)
                 .FirstOrDefault(r =>
@@ -119,10 +169,17 @@ namespace HostelManagementSystem.Controllers
                     r.Bed != null &&
                     r.Bed.Room != null &&
                     r.Bed.Room.Hostel != null &&
+=======
+                    .ThenInclude(b => b.Room)
+                        .ThenInclude(r => r.Hostel)
+                .FirstOrDefault(r =>
+                    r.Id == payment.ResidentId &&
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                     r.Bed.Room.Hostel.OwnerId == ownerId);
 
             if (resident == null)
             {
+<<<<<<< HEAD
                 ModelState.AddModelError(
                     "",
                     "Resident not found or you do not have permission to collect this payment."
@@ -190,10 +247,35 @@ namespace HostelManagementSystem.Controllers
 
             TempData["Success"] =
                 $"Payment collected successfully from {resident.FullName}.";
+=======
+                ModelState.AddModelError("", "Resident not found.");
+
+                LoadResidents();
+                return View(payment);
+            }
+
+            payment.HostelId = resident.Bed.Room.HostelId;
+            payment.PaymentDate = DateTime.Now;
+
+            if (string.IsNullOrEmpty(payment.Status))
+                payment.Status = "Paid";
+
+            _context.Payments.Add(payment);
+
+            resident.RentPaid = true;
+            resident.NextPaymentDate =
+                resident.NextPaymentDate.AddMonths(1);
+
+            _context.SaveChanges();
+
+            TempData["Success"] =
+                "Payment collected successfully.";
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
             return RedirectToAction(nameof(Index));
         }
 
+<<<<<<< HEAD
 
         // =========================================================
         // GET RESIDENT RENT
@@ -201,10 +283,16 @@ namespace HostelManagementSystem.Controllers
 
         [HttpGet]
         [Authorize(Roles = "Owner")]
+=======
+        // ================= GET RESIDENT RENT =================
+
+        [HttpGet]
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         public JsonResult GetResidentRent(int id)
         {
             var ownerId = _userManager.GetUserId(User);
 
+<<<<<<< HEAD
             if (string.IsNullOrEmpty(ownerId))
             {
                 return Json(0);
@@ -227,19 +315,36 @@ namespace HostelManagementSystem.Controllers
             {
                 return Json(0);
             }
+=======
+            var resident = _context.Residents
+                .Include(r => r.Bed)
+                    .ThenInclude(b => b.Room)
+                        .ThenInclude(r => r.Hostel)
+                .FirstOrDefault(r =>
+                    r.Id == id &&
+                    r.Bed.Room.Hostel.OwnerId == ownerId);
+
+            if (resident == null)
+                return Json(0);
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
             return Json(resident.MonthlyRent);
         }
 
+<<<<<<< HEAD
 
         // =========================================================
         // LOAD RESIDENTS
         // =========================================================
+=======
+        // ================= LOAD RESIDENTS =================
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
         private void LoadResidents()
         {
             var ownerId = _userManager.GetUserId(User);
 
+<<<<<<< HEAD
             if (string.IsNullOrEmpty(ownerId))
             {
                 ViewBag.Residents =
@@ -258,11 +363,21 @@ namespace HostelManagementSystem.Controllers
                     r.Bed != null &&
                     r.Bed.Room != null &&
                     r.Bed.Room.Hostel != null &&
+=======
+            ViewBag.Residents = _context.Residents
+                .Include(r => r.Bed)
+                    .ThenInclude(b => b.Room)
+                        .ThenInclude(rm => rm.Hostel)
+                .Where(r =>
+                    r.IsActive &&
+                    !r.IsBlocked &&
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                     r.Bed.Room.Hostel.OwnerId == ownerId)
                 .OrderBy(r => r.FullName)
                 .Select(r => new SelectListItem
                 {
                     Value = r.Id.ToString(),
+<<<<<<< HEAD
 
                     Text =
                         r.FullName +
@@ -280,12 +395,26 @@ namespace HostelManagementSystem.Controllers
         // =========================================================
         // COLLECT MONEY PAGE
         // =========================================================
+=======
+                    Text =
+                        $"{r.FullName} | " +
+                        $"{r.Bed.Room.Hostel.HostelName} | " +
+                        $"Room {r.Bed.Room.RoomNumber} | " +
+                        $"Bed {r.Bed.BedNumber}"
+                })
+                .ToList();
+        }
+        // ======================================
+        // COLLECT MONEY
+        // ======================================
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
         [Authorize(Roles = "Owner")]
         public IActionResult CollectMoney()
         {
             var ownerId = _userManager.GetUserId(User);
 
+<<<<<<< HEAD
             if (string.IsNullOrEmpty(ownerId))
             {
                 return Unauthorized();
@@ -302,11 +431,19 @@ namespace HostelManagementSystem.Controllers
                     r.Bed.Room != null &&
                     r.Bed.Room.Hostel != null &&
                     r.Bed.Room.Hostel.OwnerId == ownerId)
+=======
+            var residents = _context.Residents
+                .Include(r => r.Bed)
+                    .ThenInclude(b => b.Room)
+                        .ThenInclude(rm => rm.Hostel)
+                .Where(r => r.Bed.Room.Hostel.OwnerId == ownerId)
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                 .OrderBy(r => r.FullName)
                 .ToList();
 
             return View(residents);
         }
+<<<<<<< HEAD
 
 
         // =========================================================
@@ -621,5 +758,7 @@ body {{
 
             return RedirectToAction(nameof(CollectMoney));
         }
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
     }
 }

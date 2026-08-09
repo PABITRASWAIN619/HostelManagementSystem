@@ -5,7 +5,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+<<<<<<< HEAD
 using HostelManagementSystem.ViewModels;
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
 namespace HostelManagementSystem.Controllers
 {
@@ -15,6 +18,7 @@ namespace HostelManagementSystem.Controllers
         private readonly ApplicationDbContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly EmailService _emailService;
+<<<<<<< HEAD
         private readonly SignInManager<ApplicationUser> _signInManager;
 
         public AdminController(
@@ -26,6 +30,16 @@ namespace HostelManagementSystem.Controllers
             _context = context;
             _userManager = userManager;
             _signInManager = signInManager;
+=======
+
+     public AdminController(
+     ApplicationDbContext context,
+     UserManager<ApplicationUser> userManager,
+     EmailService emailService)
+        {
+            _context = context;
+            _userManager = userManager;
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             _emailService = emailService;
         }
 
@@ -597,6 +611,7 @@ namespace HostelManagementSystem.Controllers
         {
             return View();
         }
+<<<<<<< HEAD
 
 
         // =====================================
@@ -766,5 +781,7 @@ namespace HostelManagementSystem.Controllers
 
             return View(model);
         }
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
     }
 }

@@ -453,9 +453,12 @@ namespace HostelManagementSystem.Migrations
                     b.Property<string>("Occupation")
                         .HasColumnType("nvarchar(max)");
 
+<<<<<<< HEAD
                     b.Property<DateTime?>("OverdueReminderSentDate")
                         .HasColumnType("datetime2");
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -466,9 +469,12 @@ namespace HostelManagementSystem.Migrations
                     b.Property<bool>("RentPaid")
                         .HasColumnType("bit");
 
+<<<<<<< HEAD
                     b.Property<DateTime?>("RentReminderSentDate")
                         .HasColumnType("datetime2");
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                     b.Property<decimal>("SecurityDeposit")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");

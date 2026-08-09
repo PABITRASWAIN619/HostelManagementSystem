@@ -477,13 +477,20 @@ Hostel Owner
         // LOGOUT
         // ==========================================
         [HttpPost]
+<<<<<<< HEAD
         [ValidateAntiForgeryToken]
         [Authorize]
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
 
+<<<<<<< HEAD
             return RedirectToAction(nameof(Login));
+=======
+            return RedirectToAction("Login", "Owner");
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         }
     }
 }

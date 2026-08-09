@@ -13,6 +13,7 @@ namespace HostelManagementSystem.Services
             _configuration = configuration;
         }
 
+<<<<<<< HEAD
         public bool SendEmail(
             string toEmail,
             string subject,
@@ -64,11 +65,18 @@ namespace HostelManagementSystem.Services
                     return false;
                 }
 
+=======
+        public void SendEmail(string toEmail, string subject, string body)
+        {
+            try
+            {
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                 var email = new MimeMessage();
 
                 email.From.Add(
                     new MailboxAddress(
                         "HostelHub Admin",
+<<<<<<< HEAD
                         emailAddress
                     )
                 );
@@ -76,6 +84,13 @@ namespace HostelManagementSystem.Services
                 email.To.Add(
                     MailboxAddress.Parse(toEmail)
                 );
+=======
+                        _configuration["EmailSettings:Email"]!
+                    )
+                );
+
+                email.To.Add(MailboxAddress.Parse(toEmail));
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
                 email.Subject = subject;
 
@@ -87,20 +102,31 @@ namespace HostelManagementSystem.Services
                 using var smtp = new SmtpClient();
 
                 smtp.Connect(
+<<<<<<< HEAD
                     host,
                     port,
+=======
+                    _configuration["EmailSettings:Host"]!,
+                    int.Parse(_configuration["EmailSettings:Port"]!),
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                     SecureSocketOptions.StartTls
                 );
 
                 smtp.Authenticate(
+<<<<<<< HEAD
                     emailAddress,
                     password
+=======
+                    _configuration["EmailSettings:Email"]!,
+                    _configuration["EmailSettings:Password"]!
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                 );
 
                 smtp.Send(email);
 
                 smtp.Disconnect(true);
 
+<<<<<<< HEAD
                 Console.ForegroundColor =
                     ConsoleColor.Green;
 
@@ -134,6 +160,20 @@ namespace HostelManagementSystem.Services
                 Console.ResetColor();
 
                 return false;
+=======
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine($"Email sent successfully to {toEmail}");
+                Console.ResetColor();
+            }
+            catch (Exception ex)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("=======================================");
+                Console.WriteLine("EMAIL SENDING FAILED");
+                Console.WriteLine(ex.Message);
+                Console.WriteLine("=======================================");
+                Console.ResetColor();
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             }
         }
     }

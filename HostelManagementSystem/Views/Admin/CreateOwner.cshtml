@@ -1,0 +1,68 @@
+﻿@model HostelManagementSystem.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Create Owner";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="topbar">
+    <h2>Create New Owner</h2>
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <form asp-action="CreateOwner" method="post">
+
+            <div class="mb-3">
+
+                <label>Full Name</label>
+
+                <input asp-for="FullName" class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Email</label>
+
+                <input asp-for="Email" class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Phone</label>
+
+                <input asp-for="PhoneNumber" class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Password</label>
+
+                <input asp-for="Password" class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Confirm Password</label>
+
+                <input asp-for="ConfirmPassword" class="form-control" />
+
+            </div>
+
+            <button class="btn btn-primary">
+
+                Save Owner
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

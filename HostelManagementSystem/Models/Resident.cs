@@ -57,15 +57,19 @@ namespace HostelManagementSystem.Models
 
         public string? BlockReason { get; set; }
 
+<<<<<<< HEAD
         // ======================
         // PAYMENT
         // ======================
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         public DateTime NextPaymentDate { get; set; }
             = DateTime.Today.AddMonths(1);
 
         public bool RentPaid { get; set; }
 
+<<<<<<< HEAD
         // ==========================================
         // PAYMENT REMINDER TRACKING
         // ==========================================
@@ -78,6 +82,8 @@ namespace HostelManagementSystem.Models
         // overdue email was already sent.
         public DateTime? OverdueReminderSentDate { get; set; }
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         // ======================
         // HOSTEL
         // ======================
@@ -135,18 +141,26 @@ namespace HostelManagementSystem.Models
         // College / Company
         public string? InstituteName { get; set; }
 
+<<<<<<< HEAD
         // ======================
         // NOTIFICATIONS
         // ======================
 
+=======
+        // Notification Preference
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         public bool EmailNotification { get; set; } = true;
 
         public bool SmsNotification { get; set; } = true;
 
+<<<<<<< HEAD
         // ======================
         // LAST LOGIN
         // ======================
 
+=======
+        // Last Login
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         public DateTime? LastLogin { get; set; }
 
         // ======================

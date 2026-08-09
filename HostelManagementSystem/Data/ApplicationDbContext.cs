@@ -27,16 +27,27 @@ namespace HostelManagementSystem.Data
         public DbSet<Payment> Payments { get; set; }
 
         public DbSet<OwnerRequest> OwnerRequests { get; set; }
+<<<<<<< HEAD
 
         public DbSet<Notice> Notices { get; set; }
 
         public DbSet<SupportMessage> SupportMessages { get; set; }
 
+=======
+        public DbSet<Notice> Notices { get; set; }
+        public DbSet<SupportMessage> SupportMessages { get; set; }
+
+        // NEW TABLES
+
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         public DbSet<Rule> Rules { get; set; }
 
         public DbSet<DailyMenu> DailyMenus { get; set; }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -51,7 +62,10 @@ namespace HostelManagementSystem.Data
                 .HasForeignKey(h => h.OwnerId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             // =========================
             // HOSTEL -> ROOM
             // =========================
@@ -62,7 +76,10 @@ namespace HostelManagementSystem.Data
                 .HasForeignKey(r => r.HostelId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             // =========================
             // ROOM -> BED
             // =========================
@@ -73,7 +90,10 @@ namespace HostelManagementSystem.Data
                 .HasForeignKey(b => b.RoomId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             // =========================
             // BED -> RESIDENT
             // =========================
@@ -84,7 +104,10 @@ namespace HostelManagementSystem.Data
                 .HasForeignKey<Resident>(r => r.BedId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             // =========================
             // HOSTEL -> RESIDENT
             // =========================
@@ -95,7 +118,10 @@ namespace HostelManagementSystem.Data
                 .HasForeignKey(r => r.HostelId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             // =========================
             // PAYMENT -> RESIDENT
             // =========================
@@ -106,6 +132,7 @@ namespace HostelManagementSystem.Data
                 .HasForeignKey(p => p.ResidentId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+<<<<<<< HEAD
 
             // =========================
             // PAYMENT -> HOSTEL
@@ -118,6 +145,8 @@ namespace HostelManagementSystem.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             // =========================
             // RULE -> HOSTEL
             // =========================
@@ -128,7 +157,10 @@ namespace HostelManagementSystem.Data
                 .HasForeignKey(r => r.HostelId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             // =========================
             // DAILY MENU -> HOSTEL
             // =========================
@@ -139,6 +171,7 @@ namespace HostelManagementSystem.Data
                 .HasForeignKey(m => m.HostelId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+<<<<<<< HEAD
 
             // =========================
             // PAYMENT IDENTITY
@@ -152,6 +185,8 @@ namespace HostelManagementSystem.Data
                 .ValueGeneratedOnAdd();
 
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             // =========================
             // DECIMAL PRECISION
             // =========================

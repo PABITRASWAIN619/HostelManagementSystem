@@ -3,6 +3,7 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
+<<<<<<< HEAD
 <style>
 
     /* =========================================
@@ -392,18 +393,56 @@
                        class="btn btn-primary w-100">
 
                         <i class="fa-solid fa-user-pen me-2"></i>
+=======
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+        <i class="fa-solid fa-gear"></i>
+        Admin Settings
+    </h2>
+
+    <div class="row">
+
+        <!-- Profile -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow mb-4">
+
+                <div class="card-body text-center">
+
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=0d6efd&color=fff&size=150"
+                         class="rounded-circle mb-3"
+                         width="140"
+                         height="140" />
+
+                    <h4>@User.Identity?.Name</h4>
+
+                    <p class="text-muted">
+                        Super Administrator
+                    </p>
+
+                    <a asp-action="Profile"
+                       class="btn btn-primary">
+
+                        <i class="fa-solid fa-user"></i>
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
                         Edit Profile
 
                     </a>
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                 </div>
 
             </div>
 
         </div>
 
+<<<<<<< HEAD
 
 
         <!-- =====================================
@@ -962,6 +1001,122 @@
                         </button>
 
                     </form>
+=======
+        <!-- Settings -->
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h5 class="mb-0">
+
+                        System Settings
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="list-group">
+
+                        <a asp-action="Profile"
+                           class="list-group-item list-group-item-action">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            My Profile
+
+                        </a>
+
+                        <a asp-action="ChangePassword"
+                           class="list-group-item list-group-item-action">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            Change Password
+
+                        </a>
+
+                        <a asp-action="OwnerRequests"
+                           class="list-group-item list-group-item-action">
+
+                            <i class="fa-solid fa-user-clock"></i>
+
+                            Pending Owner Requests
+
+                        </a>
+
+                        <a asp-action="Hostels"
+                           class="list-group-item list-group-item-action">
+
+                            <i class="fa-solid fa-building"></i>
+
+                            Manage Hostels
+
+                        </a>
+
+                        <a asp-action="Owners"
+                           class="list-group-item list-group-item-action">
+
+                            <i class="fa-solid fa-users"></i>
+
+                            Manage Owners
+
+                        </a>
+
+                        <a asp-controller="Account"
+                           asp-action="Logout"
+                           class="list-group-item list-group-item-action text-danger">
+
+                            <i class="fa-solid fa-right-from-bracket"></i>
+
+                            Logout
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow mt-4">
+
+                <div class="card-header bg-dark text-white">
+
+                    System Information
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th>Application</th>
+                            <td>HostelHub Management System</td>
+                        </tr>
+
+                        <tr>
+                            <th>Version</th>
+                            <td>1.0.0</td>
+                        </tr>
+
+                        <tr>
+                            <th>Framework</th>
+                            <td>ASP.NET Core MVC</td>
+                        </tr>
+
+                        <tr>
+                            <th>Database</th>
+                            <td>SQL Server</td>
+                        </tr>
+
+                    </table>
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
                 </div>
 
@@ -971,6 +1126,7 @@
 
     </div>
 
+<<<<<<< HEAD
 
 
     <!-- =========================================
@@ -990,4 +1146,6 @@
     </div>
 
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 </div>

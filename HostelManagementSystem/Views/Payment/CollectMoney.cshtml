@@ -7,6 +7,7 @@
 
 <div class="container-fluid">
 
+<<<<<<< HEAD
     <div class="mb-4">
         <h2 class="fw-bold">
             <i class="bi bi-cash-coin text-success"></i>
@@ -20,11 +21,19 @@
 
 
     <div class="row g-4">
+=======
+    <h2 class="mb-4 fw-bold">
+        Collect Money
+    </h2>
+
+    <div class="row">
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
         @foreach (var item in Model)
         {
             var days = (item.NextPaymentDate.Date - DateTime.Today).Days;
 
+<<<<<<< HEAD
             string badgeClass;
             string badgeText;
             string message;
@@ -101,22 +110,75 @@
                                  class="rounded-circle border mb-3"
                                  style="width:120px;height:120px;object-fit:cover;"
                                  onerror="this.onerror=null;this.src='/images/user.png';" />
+=======
+            string badgeClass = "";
+            string badgeText = "";
+            string message = "";
+
+            // ===========================
+            // PAYMENT STATUS
+            // ===========================
+
+            if (item.RentPaid && days > 5)
+            {
+                badgeClass = "bg-success";
+                badgeText = "PAID";
+                message = "😊 Thank you for staying in our hostel.";
+            }
+            else if (!item.RentPaid && days <= 5 && days >= 0)
+            {
+                badgeClass = "bg-warning text-dark";
+                badgeText = "DUE SOON";
+                message = $"⚠ Your rent is due in {days} day(s).";
+            }
+            else if (!item.RentPaid && days < 0)
+            {
+                badgeClass = "bg-danger";
+                badgeText = "OVERDUE";
+                message = "❌ Rent payment is pending.";
+            }
+            else
+            {
+                badgeClass = "bg-success";
+                badgeText = "PAID";
+                message = "😊 Thank you for staying in our hostel.";
+            }
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="card shadow border-0 h-100">
+
+                    <div class="card-body text-center">
+
+                        @if (!string.IsNullOrEmpty(item.PhotoPath))
+                        {
+                            <img src="@item.PhotoPath"
+                                 class="rounded-circle border mb-3"
+                                 style="width:120px;height:120px;object-fit:cover;" />
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                         }
                         else
                         {
                             <img src="~/images/user.png"
+<<<<<<< HEAD
                                  alt="User"
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                                  class="rounded-circle border mb-3"
                                  style="width:120px;height:120px;object-fit:cover;" />
                         }
 
+<<<<<<< HEAD
 
                         <!-- NAME -->
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                         <h4 class="fw-bold">
                             @item.FullName
                         </h4>
 
+<<<<<<< HEAD
 
                         <hr />
 
@@ -205,23 +267,70 @@
                         <!-- MESSAGE -->
 
                         <div class="alert @alertClass mt-3">
+=======
+                        <hr />
+
+                        <p>
+                            <strong>Hostel :</strong>
+                            @item.Hostel?.HostelName
+                        </p>
+
+                        <p>
+                            <strong>Room :</strong>
+                            @item.Bed?.Room?.RoomNumber
+                        </p>
+
+                        <p>
+                            <strong>Bed :</strong>
+                            @item.Bed?.BedNumber
+                        </p>
+
+                        <p>
+                            <strong>Phone :</strong>
+                            @item.PhoneNumber
+                        </p>
+
+                        <p>
+                            <strong>Monthly Rent :</strong>
+                            ₹ @item.MonthlyRent
+                        </p>
+
+                        <p>
+                            <strong>Next Payment :</strong>
+                            @item.NextPaymentDate.ToString("dd-MM-yyyy")
+                        </p>
+
+                        <span class="badge @badgeClass p-2 fs-6">
+                            @badgeText
+                        </span>
+
+                        <div class="alert mt-3 @(badgeClass == "bg-danger" ? "alert-danger" : badgeClass == "bg-warning text-dark" ? "alert-warning" : "alert-success")">
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
                             @message
 
                         </div>
 
+<<<<<<< HEAD
 
                         <!-- PAYMENT BUTTON -->
                         @if (days <= 5)
+=======
+                        @if (!item.RentPaid && days <= 5)
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
                         {
                             <a asp-controller="Payment"
                                asp-action="Create"
                                asp-route-id="@item.Id"
                                class="btn btn-danger w-100">
 
+<<<<<<< HEAD
                                 <i class="bi bi-cash-coin"></i>
 
                                 Collect Payment
+=======
+                                💰 Collect Payment
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
                             </a>
                         }
@@ -229,9 +338,13 @@
                         {
                             <button class="btn btn-success w-100" disabled>
 
+<<<<<<< HEAD
                                 <i class="bi bi-check-circle"></i>
 
                                 No Payment Required
+=======
+                                ✔ No Payment Required
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
                             </button>
                         }

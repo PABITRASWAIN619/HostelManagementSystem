@@ -1,7 +1,10 @@
 using HostelManagementSystem.Data;
 using HostelManagementSystem.Models;
 using HostelManagementSystem.Services;
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,7 +16,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 // =====================================
 // SESSION
 // =====================================
@@ -21,6 +27,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromHours(12);
+<<<<<<< HEAD
 
     options.Cookie.HttpOnly = true;
 
@@ -28,20 +35,32 @@ builder.Services.AddSession(options =>
 });
 
 
+=======
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 // =====================================
 // EMAIL SERVICE
 // =====================================
 
 builder.Services.AddScoped<EmailService>();
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 // =====================================
 // PAYMENT REMINDER SERVICE
 // =====================================
 
 builder.Services.AddHostedService<PaymentReminderService>();
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 // =====================================
 // DATABASE
 // =====================================
@@ -49,15 +68,22 @@ builder.Services.AddHostedService<PaymentReminderService>();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
     options.UseSqlServer(
+<<<<<<< HEAD
         builder.Configuration.GetConnectionString("DefaultConnection")
     );
 });
 
 
+=======
+        builder.Configuration.GetConnectionString("DefaultConnection"));
+});
+
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 // =====================================
 // IDENTITY
 // =====================================
 
+<<<<<<< HEAD
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
@@ -84,10 +110,29 @@ builder.Services
 
 // =====================================
 // APPLICATION COOKIE
+=======
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+{
+    options.Password.RequireDigit = true;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequiredLength = 8;
+
+    options.User.RequireUniqueEmail = true;
+
+})
+.AddEntityFrameworkStores<ApplicationDbContext>()
+.AddDefaultTokenProviders();
+
+// =====================================
+// COOKIE
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 // =====================================
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
+<<<<<<< HEAD
     // If a user is not logged in,
     // redirect to Owner Login
 
@@ -119,12 +164,27 @@ var app = builder.Build();
 
 // =====================================
 // CREATE ROLES + SUPER ADMIN
+=======
+    options.LoginPath = "/Owner/Login";
+    options.AccessDeniedPath = "/Owner/AccessDenied";
+    options.LogoutPath = "/Owner/Logout";
+
+    options.ExpireTimeSpan = TimeSpan.FromDays(7);
+    options.SlidingExpiration = true;
+});
+
+var app = builder.Build();
+
+// =====================================
+// CREATE ROLES
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 // =====================================
 
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
 
+<<<<<<< HEAD
 
     // =====================================
     // ROLE MANAGER
@@ -146,6 +206,14 @@ using (var scope = app.Services.CreateScope())
     // CREATE ROLES
     // =====================================
 
+=======
+    var roleManager =
+        services.GetRequiredService<RoleManager<IdentityRole>>();
+
+    var userManager =
+        services.GetRequiredService<UserManager<ApplicationUser>>();
+
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
     string[] roles =
     {
         "SuperAdmin",
@@ -153,11 +221,15 @@ using (var scope = app.Services.CreateScope())
         "Resident"
     };
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
     foreach (var role in roles)
     {
         if (!await roleManager.RoleExistsAsync(role))
         {
+<<<<<<< HEAD
             await roleManager.CreateAsync(
                 new IdentityRole(role)
             );
@@ -181,12 +253,23 @@ using (var scope = app.Services.CreateScope())
     // =====================================
     // IF ADMIN DOES NOT EXIST
     // =====================================
+=======
+            await roleManager.CreateAsync(new IdentityRole(role));
+        }
+    }
+
+    string adminEmail = "admin@hostelhub.com";
+    string adminPassword = "Admin@123";
+
+    var admin = await userManager.FindByEmailAsync(adminEmail);
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
     if (admin == null)
     {
         admin = new ApplicationUser
         {
             UserName = adminEmail,
+<<<<<<< HEAD
 
             Email = adminEmail,
 
@@ -243,18 +326,39 @@ using (var scope = app.Services.CreateScope())
                 admin,
                 "SuperAdmin"
             );
+=======
+            Email = adminEmail,
+            FullName = "Super Admin",
+            EmailConfirmed = true,
+            IsActive = true,
+            CreatedDate = DateTime.Now
+        };
+
+        var result =
+            await userManager.CreateAsync(admin, adminPassword);
+
+        if (result.Succeeded)
+        {
+            await userManager.AddToRoleAsync(admin, "SuperAdmin");
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         }
     }
 }
 
+<<<<<<< HEAD
 
 // =====================================
 // ERROR HANDLING
+=======
+// =====================================
+// MIDDLEWARE
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 // =====================================
 
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
+<<<<<<< HEAD
 
     app.UseHsts();
 }
@@ -304,10 +408,30 @@ app.UseAuthorization();
 
 // =====================================
 // DEFAULT ROUTE
+=======
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseSession();
+
+app.UseAuthentication();
+
+app.UseAuthorization();
+
+// =====================================
+// ROUTES
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 // =====================================
 
 app.MapControllerRoute(
     name: "default",
+<<<<<<< HEAD
     pattern: "{controller=Home}/{action=Index}/{id?}"
 );
 
@@ -315,5 +439,8 @@ app.MapControllerRoute(
 // =====================================
 // RUN APPLICATION
 // =====================================
+=======
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
 app.Run();

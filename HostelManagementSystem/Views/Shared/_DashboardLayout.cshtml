@@ -4,6 +4,7 @@
 <head>
 
     <meta charset="utf-8" />
+<<<<<<< HEAD
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0" />
@@ -29,28 +30,49 @@
 </head>
 
 
+=======
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>@ViewData["Title"] - HostelHub</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+
+</head>
+
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 <body>
 
     <div class="wrapper">
 
         @await Html.PartialAsync("_Sidebar")
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
         <div class="main">
 
             @await Html.PartialAsync("_Topbar")
 
+<<<<<<< HEAD
 
             <div class="content">
 
                 @RenderBody()
 
+=======
+            <div class="content">
+                @RenderBody()
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
             </div>
 
         </div>
 
     </div>
 
+<<<<<<< HEAD
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -60,6 +82,11 @@
     <script src="~/js/dashboard.js"
             asp-append-version="true"></script>
 
+=======
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+>>>>>>> 01771fcd4972bcbe2973385ff38845f65265d46a
 
     @await RenderSectionAsync("Scripts", required: false)
 
